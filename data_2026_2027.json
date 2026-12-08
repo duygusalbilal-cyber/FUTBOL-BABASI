@@ -1,0 +1,33 @@
+﻿{
+  "game_name": "FUTBOL-BABASI",
+  "season": "2026-2027",
+  "starting_week": 1,
+  "clubs": [
+    {"id": "gs", "name": "Galatasaray", "budget": 18500000, "reputation": 86, "squad": [
+      {"name": "Victor Osimhen", "pos": "ST", "ovr": 88, "age": 27, "wage": 180000, "value": 75000000},
+      {"name": "Mauro Icardi", "pos": "ST", "ovr": 84, "age": 33, "wage": 150000, "value": 16000000},
+      {"name": "Lucas Torreira", "pos": "CDM", "ovr": 83, "age": 30, "wage": 95000, "value": 18000000},
+      {"name": "Baris Alper Yilmaz", "pos": "RW", "ovr": 81, "age": 26, "wage": 70000, "value": 24000000}
+    ]},
+    {"id": "fb", "name": "Fenerbahce", "budget": 17000000, "reputation": 85, "squad": [
+      {"name": "Fred Rodrigues", "pos": "CM", "ovr": 82, "age": 33, "wage": 100000, "value": 12000000},
+      {"name": "Youssef En-Nesyri", "pos": "ST", "ovr": 81, "age": 29, "wage": 95000, "value": 22000000},
+      {"name": "Irfan Can Kahveci", "pos": "RW", "ovr": 80, "age": 31, "wage": 75000, "value": 11000000}
+    ]},
+    {"id": "bjk", "name": "Besiktas", "budget": 12000000, "reputation": 82, "squad": [
+      {"name": "Rafa Silva", "pos": "CAM", "ovr": 83, "age": 33, "wage": 110000, "value": 14000000},
+      {"name": "Gedson Fernandes", "pos": "CM", "ovr": 81, "age": 27, "wage": 80000, "value": 18000000},
+      {"name": "Semih Kilicsoy", "pos": "LW", "ovr": 79, "age": 21, "wage": 50000, "value": 17000000}
+    ]},
+    {"id": "ts", "name": "Trabzonspor", "budget": 9500000, "reputation": 80, "squad": [
+      {"name": "Ugurcan Cakir", "pos": "GK", "ovr": 81, "age": 30, "wage": 75000, "value": 11000000},
+      {"name": "Stefan Savic", "pos": "CB", "ovr": 79, "age": 35, "wage": 70000, "value": 3000000},
+      {"name": "Edin Visca", "pos": "RW", "ovr": 78, "age": 36, "wage": 65000, "value": 2500000}
+    ]},
+    {"id": "sam", "name": "Samsunspor", "budget": 6800000, "reputation": 76, "squad": [
+      {"name": "Carlo Holse", "pos": "CAM", "ovr": 76, "age": 27, "wage": 32000, "value": 4500000},
+      {"name": "Olivier Ntcham", "pos": "CM", "ovr": 76, "age": 30, "wage": 35000, "value": 3800000},
+      {"name": "Okan Kocuk", "pos": "GK", "ovr": 74, "age": 31, "wage": 25000, "value": 1800000}
+    ]}
+  ]
+}
