@@ -23,6 +23,11 @@ TEMPO_MODS = {
     "Yavas Tempo": {"atk": -0.5, "fit_drain": -1, "chance_boost": -0.005},
 }
 
+ACADEMY_NAMES = [
+    "Emre Yildirim", "Arda Kaya", "Mert Demir", "Kaan Sahin",
+    "Efe Celik", "Burak Arslan", "Cenk Aydin", "Taha Koç",
+]
+
 
 def resolve_path(filename: str) -> Path:
     candidates = []
@@ -159,20 +164,20 @@ class FutbolBabasiEngine:
             raw = json.loads(resolve_path(path).read_text(encoding="utf-8-sig"))
 
         self.game_name = raw.get("game_name", "FUTBOL-BABASI")
-        self.version = raw.get("version", "2027.1.0")
+        self.version = raw.get("version", "2027.2.0")
         self.season = raw.get("season", "2026-2027")
         self.week = int(raw.get("starting_week", 1))
         self.leagues = raw.get("leagues", [])
         self.selected_league_id = raw.get("selected_league_id", self.leagues[0]["id"])
         lg = self.get_league()
         self.selected_club_id = raw.get("selected_club_id", lg["clubs"][0]["id"])
-        self.scout_notes: list[str] = raw.get("scout_notes") or ["Gozozlemci ekibi 2026-27 transfer listesini izlemeye aldi."]
+        self.scout_notes: list[str] = raw.get("scout_notes") or ["Gozlemci ekibi 2026-27 transfer listesini izlemeye aldi."]
 
         self.standings = raw.get("standings") or {
             l["id"]: {c["id"]: {"name": c["name"], "played": 0, "w": 0, "d": 0, "l": 0, "gf": 0, "ga": 0, "pts": 0} for c in l.get("clubs", [])}
             for l in self.leagues
         }
-        self.history = raw.get("history") or [f"{self.game_name} ({self.season}) FM-2027 kariyeri basladi."]
+        self.history = raw.get("history") or [f"{self.game_name} ({self.season}) FM-2027 tam kariyer basladi."]
         self.active_match: LiveMatchSession | None = None
         self._pending_week_pairs: list[tuple[str, dict, dict]] = []
 
@@ -190,6 +195,24 @@ class FutbolBabasiEngine:
             "scout_notes": self.scout_notes[-50:],
         }
         self.save_path.write_text(json.dumps(payload, indent=2, ensure_ascii=False), encoding="utf-8")
+
+    def reset_season(self):
+        if self.save_path.exists():
+            self.save_path.unlink()
+        raw = json.loads(resolve_path("data_2026_2027.json").read_text(encoding="utf-8-sig"))
+        self.week = int(raw.get("starting_week", 1))
+        self.leagues = raw.get("leagues", [])
+        self.selected_league_id = self.leagues[0]["id"]
+        self.selected_club_id = self.leagues[0]["clubs"][0]["id"]
+        self.standings = {
+            l["id"]: {c["id"]: {"name": c["name"], "played": 0, "w": 0, "d": 0, "l": 0, "gf": 0, "ga": 0, "pts": 0} for c in l.get("clubs", [])}
+            for l in self.leagues
+        }
+        self.history = [f"{self.game_name} ({self.season}) yeni sezon basladi."]
+        self.scout_notes = ["Yeni sezon icin gozlemci raporu hazirlaniyor."]
+        self.active_match = None
+        self._pending_week_pairs = []
+        self.save_career()
 
     def get_league(self, lid=None):
         target = lid or self.selected_league_id
@@ -255,8 +278,30 @@ class FutbolBabasiEngine:
         self.save_career()
         return msg
 
+    def promote_youth_player(self) -> tuple[bool, str]:
+        club = self.get_club()
+        cost = 1200000
+        if club["budget"] < cost:
+            return False, f"Altyapi cikisi icin {cost:,} EUR gerekli."
+        club["budget"] -= cost
+        existing = {p["name"] for p in club.get("squad", [])}
+        choices = [n for n in ACADEMY_NAMES if n not in existing]
+        name = random.choice(choices) if choices else f"Genc Yetenek #{random.randint(10, 99)}"
+        pos = random.choice(["ST", "LW", "RW", "CM", "CAM", "CB", "LB", "RB"])
+        ovr = random.randint(73, 79)
+        player = {
+            "name": name, "pos": pos, "ovr": ovr, "age": random.randint(17, 19),
+            "wage": 25000, "value": 4500000, "contract": 4,
+            "morale": 88, "fitness": 95, "injury": 0, "form": 80, "xi": False
+        }
+        club.setdefault("squad", []).append(player)
+        msg = f"[ALTYAPI] {name} ({pos}, OVR {ovr}) A takima cikti (-{cost:,} EUR)."
+        self.history.append(msg)
+        self.save_career()
+        return True, msg
+
     def scout_player(self, player_name: str) -> str:
-        for lg, cl in self.all_clubs():
+        for _, cl in self.all_clubs():
             for p in cl.get("squad", []):
                 if p["name"] == player_name:
                     note = f"[SCOUT] {p['name']} ({p['pos']}, {cl['name']}) -> OVR {p['ovr']} | Yas {p['age']} | Deger {p.get('value',0):,} EUR | Onay: {'Yildiz Katki' if p['ovr']>=84 else 'Rotasyon/Gelisim'}"
@@ -317,6 +362,9 @@ class FutbolBabasiEngine:
     def transfer_fee(self, player: dict) -> int:
         return max(1000000, int(player.get("value", 4000000) * 0.30))
 
+    def loan_fee(self, player: dict) -> int:
+        return max(350000, int(player.get("value", 4000000) * 0.08))
+
     def list_market_players(self, pos="ALL", min_ovr=0, q=""):
         ql = q.strip().lower()
         out = []
@@ -330,17 +378,17 @@ class FutbolBabasiEngine:
                     continue
                 if ql and ql not in p["name"].lower() and ql not in club["name"].lower():
                     continue
-                out.append({"player": p, "seller": club, "league": lg, "fee": self.transfer_fee(p)})
+                out.append({"player": p, "seller": club, "league": lg, "fee": self.transfer_fee(p), "loan": self.loan_fee(p)})
         out.sort(key=lambda x: (-x["player"]["ovr"], x["fee"]))
         return out
 
-    def buy_player(self, seller_id: str, player_name: str):
+    def buy_player(self, seller_id: str, player_name: str, loan: bool = False):
         buyer = self.get_club()
         seller = self.get_club(seller_id)
         p = next((x for x in seller.get("squad", []) if x["name"] == player_name), None)
         if not p:
             return False, "Oyuncu bulunamadi."
-        fee = self.transfer_fee(p)
+        fee = self.loan_fee(p) if loan else self.transfer_fee(p)
         if buyer["budget"] < fee:
             return False, f"Butce yetersiz ({fee:,} EUR gerekli)."
         buyer["budget"] -= fee
@@ -349,8 +397,11 @@ class FutbolBabasiEngine:
         p["morale"] = 88
         p["form"] = 84
         p["xi"] = False
+        if loan:
+            p["contract"] = 1
         buyer["squad"].append(p)
-        msg = f"[TRANSFER] {p['name']} ({p['pos']}, OVR {p['ovr']}) -> {buyer['name']} ({fee:,} EUR)"
+        tag = "KIRALIK" if loan else "TRANSFER"
+        msg = f"[{tag}] {p['name']} ({p['pos']}, OVR {p['ovr']}) -> {buyer['name']} ({fee:,} EUR)"
         self.history.append(msg)
         self.save_career()
         return True, msg
