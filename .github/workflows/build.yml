@@ -1,0 +1,42 @@
+﻿name: Build FUTBOL-BABASI EXE
+
+on:
+  push:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-exe:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install customtkinter pyinstaller
+
+      - name: Build EXE with PyInstaller
+        run: |
+          pyinstaller --noconfirm --onefile --windowed --name "FUTBOL-BABASI" --add-data "data_2026_2027.json;." main.py
+
+      - name: Upload Build Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: FUTBOL-BABASI-windows-exe
+          path: dist/FUTBOL-BABASI.exe
+
+      - name: Publish Release Asset
+        if: github.ref == 'refs/heads/main'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: build-${{ github.run_number }}
+          name: FUTBOL-BABASI Build #${{ github.run_number }}
+          files: dist/FUTBOL-BABASI.exe
