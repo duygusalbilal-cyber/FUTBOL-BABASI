@@ -18,7 +18,7 @@ class FutbolBabasiEngine:
                 raw = remote_raw
 
         if raw is None:
-            raw = json.loads(self.data_path.read_text(encoding="utf-8"))
+            raw = json.loads(self.data_path.read_text(encoding="utf-8-sig"))
 
         self.game_name = raw.get("game_name", "FUTBOL-BABASI")
         self.version = raw.get("version", "2026.27.1")
@@ -48,7 +48,7 @@ class FutbolBabasiEngine:
             "leagues": self.leagues,
         }
         self.data_path.parent.mkdir(parents=True, exist_ok=True)
-        self.data_path.write_text(json.dumps(payload, indent=2, ensure_ascii=False), encoding="utf-8")
+        self.data_path.write_text(json.dumps(payload, indent=2, ensure_ascii=False), encoding="utf-8-sig")
 
     def run_auto_update(self) -> str:
         updated, msg, remote_raw = check_and_apply_updates(current_version=self.version, filename=self.filename)
@@ -255,3 +255,4 @@ class FutbolBabasiEngine:
         lid = league_id or self.selected_league_id
         rows = list(self.standings.get(lid, {}).values())
         return sorted(rows, key=lambda x: (x["pts"], x["gf"] - x["ga"], x["gf"]), reverse=True)
+

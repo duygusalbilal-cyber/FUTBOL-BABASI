@@ -36,7 +36,7 @@ def ensure_local_data_file(filename: str = "data_2026_2027.json") -> Path:
     source = resolve_path(filename)
     if source.exists() and source.resolve() != target.resolve():
         target.parent.mkdir(parents=True, exist_ok=True)
-        target.write_text(source.read_text(encoding="utf-8"), encoding="utf-8")
+        target.write_text(source.read_text(encoding="utf-8-sig"), encoding="utf-8-sig")
     return target
 
 
@@ -45,7 +45,7 @@ def check_and_apply_updates(current_version: str = "2026.27.0", filename: str = 
     local_data = None
     if local_file.exists():
         try:
-            local_data = json.loads(local_file.read_text(encoding="utf-8"))
+            local_data = json.loads(local_file.read_text(encoding="utf-8-sig"))
             current_version = str(local_data.get("version", current_version))
         except Exception:
             local_data = None
@@ -61,7 +61,7 @@ def check_and_apply_updates(current_version: str = "2026.27.0", filename: str = 
             remote_ver = str(remote_data.get("version", "2026.27.1"))
             if remote_ver != current_version or not local_file.exists():
                 local_file.parent.mkdir(parents=True, exist_ok=True)
-                local_file.write_text(json.dumps(remote_data, indent=2, ensure_ascii=False), encoding="utf-8")
+                local_file.write_text(json.dumps(remote_data, indent=2, ensure_ascii=False), encoding="utf-8-sig")
                 return True, f"Otomatik guncelleme uygulandi: v{remote_ver} ({remote_data.get('season', '2026-2027')})", remote_data
             return False, f"Guncel surum aktif: v{current_version}", local_data
         except Exception:
@@ -70,3 +70,4 @@ def check_and_apply_updates(current_version: str = "2026.27.0", filename: str = 
     if local_data is not None:
         return False, f"Cevrimdisi/yerel veri aktif (v{current_version})", local_data
     return False, "Yerel 2026-2027 verisi yuklendi.", None
+
