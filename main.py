@@ -147,7 +147,7 @@ class FutbolBabasiApp(ctk.CTk):
         p_vals = []
         for p in c.get("squad", []):
             inj = f"SAK({p['injury']}h)" if int(p.get("injury", 0)) > 0 else "HAZIR"
-            self.sq.insert("end", f"{p['pos']:3s} | OVR {p['ovr']} | Kond {p.get('fitness',90)}% | Mor {p.get('morale',80)} | {inj:8s} | {p['name']:20s} | {p['contract']}y\n")
+            self.sq.insert("end", f"{p['pos']:3s} | OVR {p['ovr']} | Kond {p.get('fitness',90)}% | Mor {p.get('morale',80)} | {inj:8s} | {p['name']:20s} | {p.get('contract', 2)}y\n")
             p_vals.append(f"{p['name']} | {p['pos']} OVR {p['ovr']}")
         self.p_combo.configure(values=p_vals)
         if p_vals:
@@ -166,3 +166,4 @@ class FutbolBabasiApp(ctk.CTk):
 
 if __name__ == "__main__":
     FutbolBabasiApp().mainloop()
+
