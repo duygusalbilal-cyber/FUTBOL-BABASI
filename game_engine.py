@@ -1,9 +1,24 @@
-﻿import json, random
+﻿import json, random, sys
 from pathlib import Path
+
+def resolve_data_file(filename: str) -> Path:
+    candidates = []
+    if getattr(sys, "frozen", False):
+        candidates.append(Path(sys.executable).resolve().parent / filename)
+        meipass = getattr(sys, "_MEIPASS", None)
+        if meipass:
+            candidates.append(Path(meipass) / filename)
+    candidates.append(Path.cwd() / filename)
+    candidates.append(Path(__file__).resolve().parent / filename)
+    for cand in candidates:
+        if cand.exists():
+            return cand
+    return Path(filename)
 
 class FutbolBabasiEngine:
     def __init__(self, path="data_2026_2027.json"):
-        raw = json.loads(Path(path).read_text(encoding="utf-8"))
+        data_file = resolve_data_file(path)
+        raw = json.loads(data_file.read_text(encoding="utf-8"))
         self.game_name = raw["game_name"]
         self.season = raw["season"]
         self.week = raw["starting_week"]
