@@ -1,6 +1,6 @@
 ﻿{
   "game_name": "FUTBOL-BABASI",
-  "version": "2026.27.2",
+  "version": "2026.27.3",
   "season": "2026-2027",
   "starting_week": 1,
   "leagues": [
@@ -8,77 +8,97 @@
       "id": "tsl",
       "name": "Trendyol Super Lig 2026-27",
       "country": "Turkiye",
+      "accent": "#ef4444",
       "clubs": [
         {
           "id": "gs",
           "name": "Galatasaray",
           "stadium": "RAMS Park",
-          "budget": 28000000,
+          "color": "#f59e0b",
+          "budget": 32000000,
           "reputation": 87,
           "tactic": "4-3-3 Hucum",
           "squad": [
-            {"name": "Victor Osimhen", "pos": "ST", "ovr": 88, "age": 27, "wage": 180000, "value": 75000000, "contract": 3, "morale": 85, "fitness": 95, "injury": 0},
-            {"name": "Mauro Icardi", "pos": "ST", "ovr": 84, "age": 33, "wage": 150000, "value": 16000000, "contract": 2, "morale": 82, "fitness": 90, "injury": 0},
-            {"name": "Lucas Torreira", "pos": "CDM", "ovr": 83, "age": 30, "wage": 95000, "value": 18000000, "contract": 3, "morale": 86, "fitness": 94, "injury": 0},
-            {"name": "Baris Alper Yilmaz", "pos": "RW", "ovr": 81, "age": 26, "wage": 70000, "value": 24000000, "contract": 4, "morale": 84, "fitness": 96, "injury": 0},
-            {"name": "Yunus Akgun", "pos": "LW", "ovr": 79, "age": 26, "wage": 55000, "value": 14000000, "contract": 3, "morale": 80, "fitness": 92, "injury": 0},
-            {"name": "Gabriel Sara", "pos": "CM", "ovr": 82, "age": 27, "wage": 85000, "value": 22000000, "contract": 4, "morale": 83, "fitness": 93, "injury": 0},
-            {"name": "Davinson Sanchez", "pos": "CB", "ovr": 82, "age": 30, "wage": 85000, "value": 19000000, "contract": 3, "morale": 84, "fitness": 92, "injury": 0},
-            {"name": "Abdulkerim Bardakci", "pos": "CB", "ovr": 79, "age": 32, "wage": 55000, "value": 8500000, "contract": 2, "morale": 80, "fitness": 91, "injury": 0},
-            {"name": "Kaan Ayhan", "pos": "RB", "ovr": 77, "age": 31, "wage": 48000, "value": 5500000, "contract": 2, "morale": 79, "fitness": 90, "injury": 0},
-            {"name": "Ismail Jakobs", "pos": "LB", "ovr": 78, "age": 27, "wage": 52000, "value": 8000000, "contract": 3, "morale": 78, "fitness": 88, "injury": 0},
-            {"name": "Gunay Guvenc", "pos": "GK", "ovr": 77, "age": 35, "wage": 45000, "value": 1500000, "contract": 2, "morale": 78, "fitness": 95, "injury": 0}
+            {"name": "Victor Osimhen", "pos": "ST", "ovr": 88, "age": 27, "wage": 180000, "value": 75000000, "contract": 3, "morale": 86, "fitness": 96, "injury": 0, "form": 85},
+            {"name": "Mauro Icardi", "pos": "ST", "ovr": 84, "age": 33, "wage": 150000, "value": 16000000, "contract": 2, "morale": 83, "fitness": 91, "injury": 0, "form": 80},
+            {"name": "Lucas Torreira", "pos": "CDM", "ovr": 83, "age": 30, "wage": 95000, "value": 18000000, "contract": 3, "morale": 86, "fitness": 95, "injury": 0, "form": 82},
+            {"name": "Baris Alper Yilmaz", "pos": "RW", "ovr": 81, "age": 26, "wage": 70000, "value": 24000000, "contract": 4, "morale": 85, "fitness": 96, "injury": 0, "form": 82},
+            {"name": "Yunus Akgun", "pos": "LW", "ovr": 80, "age": 26, "wage": 58000, "value": 15000000, "contract": 3, "morale": 82, "fitness": 93, "injury": 0, "form": 81},
+            {"name": "Gabriel Sara", "pos": "CM", "ovr": 82, "age": 27, "wage": 85000, "value": 22000000, "contract": 4, "morale": 84, "fitness": 94, "injury": 0, "form": 81},
+            {"name": "Davinson Sanchez", "pos": "CB", "ovr": 82, "age": 30, "wage": 85000, "value": 19000000, "contract": 3, "morale": 85, "fitness": 93, "injury": 0, "form": 82},
+            {"name": "Abdulkerim Bardakci", "pos": "CB", "ovr": 79, "age": 32, "wage": 55000, "value": 8500000, "contract": 2, "morale": 80, "fitness": 91, "injury": 0, "form": 78},
+            {"name": "Kaan Ayhan", "pos": "RB", "ovr": 77, "age": 31, "wage": 48000, "value": 5500000, "contract": 2, "morale": 79, "fitness": 90, "injury": 0, "form": 77},
+            {"name": "Ismail Jakobs", "pos": "LB", "ovr": 78, "age": 27, "wage": 52000, "value": 8000000, "contract": 3, "morale": 79, "fitness": 89, "injury": 0, "form": 78},
+            {"name": "Gunay Guvenc", "pos": "GK", "ovr": 77, "age": 35, "wage": 45000, "value": 1500000, "contract": 2, "morale": 78, "fitness": 95, "injury": 0, "form": 77},
+            {"name": "Berkan Kutlu", "pos": "CM", "ovr": 75, "age": 28, "wage": 35000, "value": 3500000, "contract": 2, "morale": 76, "fitness": 92, "injury": 0, "form": 75},
+            {"name": "Eren Elmali", "pos": "LB", "ovr": 76, "age": 26, "wage": 40000, "value": 4800000, "contract": 3, "morale": 77, "fitness": 93, "injury": 0, "form": 76}
           ]
         },
         {
           "id": "fb",
           "name": "Fenerbahce",
           "stadium": "Sukru Saracoglu",
-          "budget": 26000000,
+          "color": "#3b82f6",
+          "budget": 29000000,
           "reputation": 86,
           "tactic": "4-2-3-1 Hucum",
           "squad": [
-            {"name": "Youssef En-Nesyri", "pos": "ST", "ovr": 82, "age": 29, "wage": 105000, "value": 23000000, "contract": 3, "morale": 82, "fitness": 93, "injury": 0},
-            {"name": "Edin Dzeko", "pos": "ST", "ovr": 80, "age": 40, "wage": 85000, "value": 2500000, "contract": 1, "morale": 81, "fitness": 86, "injury": 0},
-            {"name": "Fred Rodrigues", "pos": "CM", "ovr": 82, "age": 33, "wage": 100000, "value": 12000000, "contract": 2, "morale": 83, "fitness": 91, "injury": 0},
-            {"name": "Sofyan Amrabat", "pos": "CDM", "ovr": 81, "age": 30, "wage": 90000, "value": 16000000, "contract": 3, "morale": 80, "fitness": 92, "injury": 0},
-            {"name": "Irfan Can Kahveci", "pos": "RW", "ovr": 80, "age": 31, "wage": 75000, "value": 11000000, "contract": 3, "morale": 79, "fitness": 90, "injury": 0},
-            {"name": "Oguz Aydin", "pos": "LW", "ovr": 77, "age": 25, "wage": 45000, "value": 7500000, "contract": 4, "morale": 78, "fitness": 93, "injury": 0},
-            {"name": "Jayden Oosterwolde", "pos": "LB", "ovr": 79, "age": 25, "wage": 60000, "value": 15000000, "contract": 3, "morale": 81, "fitness": 90, "injury": 0},
-            {"name": "Caglar Soyuncu", "pos": "CB", "ovr": 79, "age": 30, "wage": 70000, "value": 9500000, "contract": 3, "morale": 80, "fitness": 89, "injury": 0},
-            {"name": "Rodrigo Becao", "pos": "CB", "ovr": 79, "age": 30, "wage": 70000, "value": 9000000, "contract": 2, "morale": 78, "fitness": 88, "injury": 0},
-            {"name": "Mert Muldur", "pos": "RB", "ovr": 77, "age": 27, "wage": 48000, "value": 6500000, "contract": 3, "morale": 79, "fitness": 91, "injury": 0},
-            {"name": "Dominik Livakovic", "pos": "GK", "ovr": 81, "age": 31, "wage": 80000, "value": 11000000, "contract": 3, "morale": 82, "fitness": 94, "injury": 0}
+            {"name": "Youssef En-Nesyri", "pos": "ST", "ovr": 82, "age": 29, "wage": 105000, "value": 23000000, "contract": 3, "morale": 82, "fitness": 94, "injury": 0, "form": 80},
+            {"name": "Edin Dzeko", "pos": "ST", "ovr": 80, "age": 40, "wage": 85000, "value": 2500000, "contract": 1, "morale": 81, "fitness": 86, "injury": 0, "form": 79},
+            {"name": "Fred Rodrigues", "pos": "CM", "ovr": 82, "age": 33, "wage": 100000, "value": 12000000, "contract": 2, "morale": 83, "fitness": 92, "injury": 0, "form": 81},
+            {"name": "Sofyan Amrabat", "pos": "CDM", "ovr": 81, "age": 30, "wage": 90000, "value": 16000000, "contract": 3, "morale": 80, "fitness": 93, "injury": 0, "form": 80},
+            {"name": "Irfan Can Kahveci", "pos": "RW", "ovr": 80, "age": 31, "wage": 75000, "value": 11000000, "contract": 3, "morale": 79, "fitness": 91, "injury": 0, "form": 79},
+            {"name": "Oguz Aydin", "pos": "LW", "ovr": 77, "age": 25, "wage": 45000, "value": 7500000, "contract": 4, "morale": 78, "fitness": 93, "injury": 0, "form": 77},
+            {"name": "Jayden Oosterwolde", "pos": "LB", "ovr": 79, "age": 25, "wage": 60000, "value": 15000000, "contract": 3, "morale": 81, "fitness": 91, "injury": 0, "form": 79},
+            {"name": "Caglar Soyuncu", "pos": "CB", "ovr": 79, "age": 30, "wage": 70000, "value": 9500000, "contract": 3, "morale": 80, "fitness": 90, "injury": 0, "form": 78},
+            {"name": "Rodrigo Becao", "pos": "CB", "ovr": 79, "age": 30, "wage": 70000, "value": 9000000, "contract": 2, "morale": 78, "fitness": 89, "injury": 0, "form": 78},
+            {"name": "Mert Muldur", "pos": "RB", "ovr": 77, "age": 27, "wage": 48000, "value": 6500000, "contract": 3, "morale": 79, "fitness": 92, "injury": 0, "form": 77},
+            {"name": "Dominik Livakovic", "pos": "GK", "ovr": 81, "age": 31, "wage": 80000, "value": 11000000, "contract": 3, "morale": 82, "fitness": 94, "injury": 0, "form": 80},
+            {"name": "Mert Hakan Yandas", "pos": "CM", "ovr": 75, "age": 32, "wage": 38000, "value": 2800000, "contract": 2, "morale": 77, "fitness": 90, "injury": 0, "form": 75}
           ]
         },
         {
           "id": "bjk",
           "name": "Besiktas",
           "stadium": "Tupras Stadyumu",
-          "budget": 17000000,
+          "color": "#e5e7eb",
+          "budget": 18500000,
           "reputation": 83,
           "tactic": "4-2-3-1 Dengeli",
           "squad": [
-            {"name": "Rafa Silva", "pos": "CAM", "ovr": 83, "age": 33, "wage": 110000, "value": 14000000, "contract": 2, "morale": 83, "fitness": 92, "injury": 0},
-            {"name": "Gedson Fernandes", "pos": "CM", "ovr": 81, "age": 27, "wage": 80000, "value": 18000000, "contract": 3, "morale": 82, "fitness": 94, "injury": 0},
-            {"name": "Semih Kilicsoy", "pos": "LW", "ovr": 79, "age": 21, "wage": 50000, "value": 17000000, "contract": 4, "morale": 80, "fitness": 93, "injury": 0},
-            {"name": "Milot Rashica", "pos": "RW", "ovr": 78, "age": 30, "wage": 58000, "value": 7500000, "contract": 3, "morale": 79, "fitness": 91, "injury": 0},
-            {"name": "Gabriel Paulista", "pos": "CB", "ovr": 79, "age": 35, "wage": 75000, "value": 4500000, "contract": 2, "morale": 78, "fitness": 87, "injury": 0},
-            {"name": "Mert Gunok", "pos": "GK", "ovr": 78, "age": 37, "wage": 55000, "value": 1200000, "contract": 1, "morale": 79, "fitness": 92, "injury": 0}
+            {"name": "Rafa Silva", "pos": "CAM", "ovr": 83, "age": 33, "wage": 110000, "value": 14000000, "contract": 2, "morale": 83, "fitness": 93, "injury": 0, "form": 82},
+            {"name": "Gedson Fernandes", "pos": "CM", "ovr": 81, "age": 27, "wage": 80000, "value": 18000000, "contract": 3, "morale": 82, "fitness": 95, "injury": 0, "form": 81},
+            {"name": "Semih Kilicsoy", "pos": "LW", "ovr": 79, "age": 21, "wage": 50000, "value": 17000000, "contract": 4, "morale": 80, "fitness": 94, "injury": 0, "form": 79},
+            {"name": "Milot Rashica", "pos": "RW", "ovr": 78, "age": 30, "wage": 58000, "value": 7500000, "contract": 3, "morale": 79, "fitness": 92, "injury": 0, "form": 78},
+            {"name": "Gabriel Paulista", "pos": "CB", "ovr": 79, "age": 35, "wage": 75000, "value": 4500000, "contract": 2, "morale": 78, "fitness": 88, "injury": 0, "form": 78},
+            {"name": "Felix Uduokhai", "pos": "CB", "ovr": 77, "age": 29, "wage": 52000, "value": 6000000, "contract": 3, "morale": 77, "fitness": 91, "injury": 0, "form": 77},
+            {"name": "Arthur Masuaku", "pos": "LB", "ovr": 76, "age": 32, "wage": 46000, "value": 3200000, "contract": 2, "morale": 76, "fitness": 89, "injury": 0, "form": 76},
+            {"name": "Jonas Svensson", "pos": "RB", "ovr": 75, "age": 33, "wage": 40000, "value": 2400000, "contract": 2, "morale": 76, "fitness": 90, "injury": 0, "form": 75},
+            {"name": "Al Musrati", "pos": "CDM", "ovr": 78, "age": 30, "wage": 62000, "value": 7000000, "contract": 3, "morale": 78, "fitness": 91, "injury": 0, "form": 77},
+            {"name": "Mustafa Hekimoglu", "pos": "ST", "ovr": 74, "age": 19, "wage": 22000, "value": 6500000, "contract": 4, "morale": 80, "fitness": 94, "injury": 0, "form": 75},
+            {"name": "Mert Gunok", "pos": "GK", "ovr": 78, "age": 37, "wage": 55000, "value": 1200000, "contract": 1, "morale": 79, "fitness": 92, "injury": 0, "form": 78}
           ]
         },
         {
           "id": "ts",
           "name": "Trabzonspor",
           "stadium": "Papara Park",
-          "budget": 12500000,
+          "color": "#a855f7",
+          "budget": 14000000,
           "reputation": 81,
           "tactic": "4-4-2 Kontra",
           "squad": [
-            {"name": "Ugurcan Cakir", "pos": "GK", "ovr": 81, "age": 30, "wage": 75000, "value": 11000000, "contract": 3, "morale": 81, "fitness": 94, "injury": 0},
-            {"name": "Stefan Savic", "pos": "CB", "ovr": 79, "age": 35, "wage": 70000, "value": 3000000, "contract": 2, "morale": 79, "fitness": 88, "injury": 0},
-            {"name": "Okay Yokuslu", "pos": "CDM", "ovr": 77, "age": 32, "wage": 52000, "value": 4200000, "contract": 3, "morale": 78, "fitness": 90, "injury": 0},
-            {"name": "Edin Visca", "pos": "RW", "ovr": 78, "age": 36, "wage": 65000, "value": 2500000, "contract": 1, "morale": 78, "fitness": 89, "injury": 0}
+            {"name": "Ugurcan Cakir", "pos": "GK", "ovr": 81, "age": 30, "wage": 75000, "value": 11000000, "contract": 3, "morale": 81, "fitness": 94, "injury": 0, "form": 80},
+            {"name": "Stefan Savic", "pos": "CB", "ovr": 79, "age": 35, "wage": 70000, "value": 3000000, "contract": 2, "morale": 79, "fitness": 88, "injury": 0, "form": 78},
+            {"name": "Okay Yokuslu", "pos": "CDM", "ovr": 77, "age": 32, "wage": 52000, "value": 4200000, "contract": 3, "morale": 78, "fitness": 91, "injury": 0, "form": 77},
+            {"name": "Edin Visca", "pos": "RW", "ovr": 78, "age": 36, "wage": 65000, "value": 2500000, "contract": 1, "morale": 78, "fitness": 89, "injury": 0, "form": 77},
+            {"name": "Simon Banza", "pos": "ST", "ovr": 78, "age": 30, "wage": 60000, "value": 7500000, "contract": 2, "morale": 79, "fitness": 92, "injury": 0, "form": 78},
+            {"name": "Ozan Tufan", "pos": "CM", "ovr": 75, "age": 31, "wage": 42000, "value": 2800000, "contract": 2, "morale": 76, "fitness": 89, "injury": 0, "form": 75},
+            {"name": "Pedro Malheiro", "pos": "RB", "ovr": 76, "age": 25, "wage": 38000, "value": 4500000, "contract": 3, "morale": 77, "fitness": 92, "injury": 0, "form": 76},
+            {"name": "Borna Barisic", "pos": "LB", "ovr": 75, "age": 33, "wage": 40000, "value": 2100000, "contract": 2, "morale": 75, "fitness": 88, "injury": 0, "form": 75},
+            {"name": "Arseniy Batagov", "pos": "CB", "ovr": 75, "age": 24, "wage": 32000, "value": 3600000, "contract": 3, "morale": 76, "fitness": 91, "injury": 0, "form": 75},
+            {"name": "Muhammed Cham", "pos": "CAM", "ovr": 77, "age": 26, "wage": 48000, "value": 5800000, "contract": 3, "morale": 78, "fitness": 91, "injury": 0, "form": 77},
+            {"name": "Anthony Nwakaeme", "pos": "LW", "ovr": 76, "age": 37, "wage": 45000, "value": 1500000, "contract": 1, "morale": 77, "fitness": 87, "injury": 0, "form": 76}
           ]
         }
       ]
@@ -87,57 +107,72 @@
       "id": "epl",
       "name": "Premier League 2026-27",
       "country": "England",
+      "accent": "#38bdf8",
       "clubs": [
         {
           "id": "mci",
           "name": "Manchester City",
           "stadium": "Etihad Stadium",
-          "budget": 75000000,
+          "color": "#38bdf8",
+          "budget": 85000000,
           "reputation": 92,
           "tactic": "4-3-3 Hucum",
           "squad": [
-            {"name": "Erling Haaland", "pos": "ST", "ovr": 91, "age": 26, "wage": 350000, "value": 190000000, "contract": 4, "morale": 88, "fitness": 96, "injury": 0},
-            {"name": "Rodri Hernandez", "pos": "CDM", "ovr": 90, "age": 30, "wage": 280000, "value": 130000000, "contract": 3, "morale": 87, "fitness": 94, "injury": 0},
-            {"name": "Phil Foden", "pos": "CAM", "ovr": 88, "age": 26, "wage": 240000, "value": 150000000, "contract": 4, "morale": 86, "fitness": 95, "injury": 0},
-            {"name": "Ruben Dias", "pos": "CB", "ovr": 87, "age": 29, "wage": 210000, "value": 85000000, "contract": 3, "morale": 85, "fitness": 93, "injury": 0}
+            {"name": "Erling Haaland", "pos": "ST", "ovr": 91, "age": 26, "wage": 350000, "value": 190000000, "contract": 4, "morale": 89, "fitness": 96, "injury": 0, "form": 90},
+            {"name": "Rodri Hernandez", "pos": "CDM", "ovr": 90, "age": 30, "wage": 280000, "value": 130000000, "contract": 3, "morale": 88, "fitness": 95, "injury": 0, "form": 88},
+            {"name": "Phil Foden", "pos": "CAM", "ovr": 88, "age": 26, "wage": 240000, "value": 150000000, "contract": 4, "morale": 87, "fitness": 95, "injury": 0, "form": 86},
+            {"name": "Ruben Dias", "pos": "CB", "ovr": 87, "age": 29, "wage": 210000, "value": 85000000, "contract": 3, "morale": 86, "fitness": 94, "injury": 0, "form": 85},
+            {"name": "Josko Gvardiol", "pos": "LB", "ovr": 86, "age": 24, "wage": 185000, "value": 90000000, "contract": 4, "morale": 86, "fitness": 95, "injury": 0, "form": 85},
+            {"name": "Bernardo Silva", "pos": "RW", "ovr": 86, "age": 32, "wage": 220000, "value": 55000000, "contract": 2, "morale": 84, "fitness": 93, "injury": 0, "form": 84},
+            {"name": "Savinho", "pos": "LW", "ovr": 82, "age": 22, "wage": 115000, "value": 55000000, "contract": 4, "morale": 83, "fitness": 94, "injury": 0, "form": 82},
+            {"name": "Mateo Kovacic", "pos": "CM", "ovr": 83, "age": 32, "wage": 140000, "value": 28000000, "contract": 2, "morale": 82, "fitness": 91, "injury": 0, "form": 81},
+            {"name": "Rico Lewis", "pos": "RB", "ovr": 80, "age": 22, "wage": 90000, "value": 42000000, "contract": 4, "morale": 82, "fitness": 94, "injury": 0, "form": 80},
+            {"name": "Ederson Moraes", "pos": "GK", "ovr": 86, "age": 33, "wage": 180000, "value": 32000000, "contract": 2, "morale": 84, "fitness": 93, "injury": 0, "form": 84},
+            {"name": "John Stones", "pos": "CB", "ovr": 84, "age": 32, "wage": 175000, "value": 28000000, "contract": 2, "morale": 82, "fitness": 88, "injury": 0, "form": 82}
           ]
         },
         {
           "id": "ars",
           "name": "Arsenal",
           "stadium": "Emirates Stadium",
-          "budget": 60000000,
+          "color": "#ef4444",
+          "budget": 68000000,
           "reputation": 89,
           "tactic": "4-3-3 Hucum",
           "squad": [
-            {"name": "Bukayo Saka", "pos": "RW", "ovr": 88, "age": 25, "wage": 250000, "value": 150000000, "contract": 4, "morale": 87, "fitness": 95, "injury": 0},
-            {"name": "Martin Odegaard", "pos": "CAM", "ovr": 88, "age": 27, "wage": 240000, "value": 115000000, "contract": 4, "morale": 86, "fitness": 93, "injury": 0},
-            {"name": "William Saliba", "pos": "CB", "ovr": 87, "age": 25, "wage": 195000, "value": 95000000, "contract": 3, "morale": 85, "fitness": 94, "injury": 0}
+            {"name": "Bukayo Saka", "pos": "RW", "ovr": 88, "age": 25, "wage": 250000, "value": 150000000, "contract": 4, "morale": 88, "fitness": 95, "injury": 0, "form": 87},
+            {"name": "Martin Odegaard", "pos": "CAM", "ovr": 88, "age": 27, "wage": 240000, "value": 115000000, "contract": 4, "morale": 87, "fitness": 94, "injury": 0, "form": 86},
+            {"name": "William Saliba", "pos": "CB", "ovr": 87, "age": 25, "wage": 195000, "value": 95000000, "contract": 3, "morale": 86, "fitness": 95, "injury": 0, "form": 86},
+            {"name": "Declan Rice", "pos": "CDM", "ovr": 87, "age": 27, "wage": 220000, "value": 110000000, "contract": 4, "morale": 86, "fitness": 95, "injury": 0, "form": 85},
+            {"name": "Gabriel Magalhaes", "pos": "CB", "ovr": 85, "age": 28, "wage": 155000, "value": 75000000, "contract": 3, "morale": 84, "fitness": 94, "injury": 0, "form": 84},
+            {"name": "Kai Havertz", "pos": "ST", "ovr": 84, "age": 27, "wage": 190000, "value": 75000000, "contract": 3, "morale": 83, "fitness": 93, "injury": 0, "form": 83},
+            {"name": "Gabriel Martinelli", "pos": "LW", "ovr": 83, "age": 25, "wage": 150000, "value": 70000000, "contract": 3, "morale": 82, "fitness": 93, "injury": 0, "form": 82},
+            {"name": "David Raya", "pos": "GK", "ovr": 84, "age": 31, "wage": 130000, "value": 42000000, "contract": 3, "morale": 83, "fitness": 94, "injury": 0, "form": 83},
+            {"name": "Riccardo Calafiori", "pos": "LB", "ovr": 82, "age": 24, "wage": 120000, "value": 55000000, "contract": 4, "morale": 82, "fitness": 91, "injury": 0, "form": 81},
+            {"name": "Ben White", "pos": "RB", "ovr": 83, "age": 29, "wage": 145000, "value": 55000000, "contract": 3, "morale": 82, "fitness": 92, "injury": 0, "form": 82},
+            {"name": "Mikel Merino", "pos": "CM", "ovr": 82, "age": 30, "wage": 130000, "value": 42000000, "contract": 3, "morale": 81, "fitness": 91, "injury": 0, "form": 81}
           ]
         },
         {
           "id": "liv",
           "name": "Liverpool",
           "stadium": "Anfield",
-          "budget": 55000000,
+          "color": "#dc2626",
+          "budget": 62000000,
           "reputation": 89,
           "tactic": "4-3-3 Kontra",
           "squad": [
-            {"name": "Mohamed Salah", "pos": "RW", "ovr": 88, "age": 34, "wage": 320000, "value": 55000000, "contract": 1, "morale": 85, "fitness": 94, "injury": 0},
-            {"name": "Virgil van Dijk", "pos": "CB", "ovr": 87, "age": 35, "wage": 220000, "value": 30000000, "contract": 1, "morale": 84, "fitness": 92, "injury": 0},
-            {"name": "Alexis Mac Allister", "pos": "CM", "ovr": 86, "age": 27, "wage": 175000, "value": 85000000, "contract": 3, "morale": 85, "fitness": 93, "injury": 0}
-          ]
-        },
-        {
-          "id": "che",
-          "name": "Chelsea",
-          "stadium": "Stamford Bridge",
-          "budget": 50000000,
-          "reputation": 85,
-          "tactic": "4-2-3-1 Dengeli",
-          "squad": [
-            {"name": "Cole Palmer", "pos": "CAM", "ovr": 87, "age": 24, "wage": 185000, "value": 110000000, "contract": 5, "morale": 86, "fitness": 94, "injury": 0},
-            {"name": "Moises Caicedo", "pos": "CDM", "ovr": 84, "age": 25, "wage": 150000, "value": 80000000, "contract": 5, "morale": 82, "fitness": 92, "injury": 0}
+            {"name": "Mohamed Salah", "pos": "RW", "ovr": 88, "age": 34, "wage": 320000, "value": 55000000, "contract": 1, "morale": 86, "fitness": 95, "injury": 0, "form": 87},
+            {"name": "Virgil van Dijk", "pos": "CB", "ovr": 87, "age": 35, "wage": 220000, "value": 30000000, "contract": 1, "morale": 85, "fitness": 93, "injury": 0, "form": 85},
+            {"name": "Alexis Mac Allister", "pos": "CM", "ovr": 86, "age": 27, "wage": 175000, "value": 85000000, "contract": 3, "morale": 86, "fitness": 94, "injury": 0, "form": 85},
+            {"name": "Ryan Gravenberch", "pos": "CDM", "ovr": 84, "age": 24, "wage": 145000, "value": 65000000, "contract": 4, "morale": 85, "fitness": 94, "injury": 0, "form": 84},
+            {"name": "Luis Diaz", "pos": "LW", "ovr": 85, "age": 29, "wage": 150000, "value": 75000000, "contract": 2, "morale": 84, "fitness": 94, "injury": 0, "form": 84},
+            {"name": "Alisson Becker", "pos": "GK", "ovr": 87, "age": 34, "wage": 190000, "value": 30000000, "contract": 2, "morale": 85, "fitness": 92, "injury": 0, "form": 85},
+            {"name": "Trent Alexander-Arnold", "pos": "RB", "ovr": 86, "age": 28, "wage": 185000, "value": 75000000, "contract": 1, "morale": 83, "fitness": 93, "injury": 0, "form": 84},
+            {"name": "Ibrahima Konate", "pos": "CB", "ovr": 84, "age": 27, "wage": 135000, "value": 55000000, "contract": 2, "morale": 83, "fitness": 91, "injury": 0, "form": 83},
+            {"name": "Dominik Szoboszlai", "pos": "CAM", "ovr": 83, "age": 26, "wage": 140000, "value": 70000000, "contract": 3, "morale": 83, "fitness": 94, "injury": 0, "form": 82},
+            {"name": "Diogo Jota", "pos": "ST", "ovr": 83, "age": 30, "wage": 140000, "value": 50000000, "contract": 2, "morale": 82, "fitness": 89, "injury": 0, "form": 82},
+            {"name": "Andrew Robertson", "pos": "LB", "ovr": 82, "age": 32, "wage": 145000, "value": 28000000, "contract": 2, "morale": 81, "fitness": 90, "injury": 0, "form": 81}
           ]
         }
       ]
@@ -146,31 +181,50 @@
       "id": "laliga",
       "name": "LaLiga 2026-27",
       "country": "Spain",
+      "accent": "#eab308",
       "clubs": [
         {
           "id": "rma",
           "name": "Real Madrid",
           "stadium": "Santiago Bernabeu",
-          "budget": 80000000,
+          "color": "#f8fafc",
+          "budget": 90000000,
           "reputation": 93,
           "tactic": "4-3-3 Hucum",
           "squad": [
-            {"name": "Kylian Mbappe", "pos": "ST", "ovr": 91, "age": 27, "wage": 375000, "value": 185000000, "contract": 4, "morale": 88, "fitness": 95, "injury": 0},
-            {"name": "Jude Bellingham", "pos": "CAM", "ovr": 90, "age": 23, "wage": 290000, "value": 180000000, "contract": 5, "morale": 88, "fitness": 95, "injury": 0},
-            {"name": "Vinicius Junior", "pos": "LW", "ovr": 90, "age": 26, "wage": 310000, "value": 180000000, "contract": 3, "morale": 87, "fitness": 94, "injury": 0}
+            {"name": "Kylian Mbappe", "pos": "ST", "ovr": 91, "age": 27, "wage": 375000, "value": 185000000, "contract": 4, "morale": 89, "fitness": 96, "injury": 0, "form": 90},
+            {"name": "Jude Bellingham", "pos": "CAM", "ovr": 90, "age": 23, "wage": 290000, "value": 180000000, "contract": 5, "morale": 89, "fitness": 96, "injury": 0, "form": 89},
+            {"name": "Vinicius Junior", "pos": "LW", "ovr": 90, "age": 26, "wage": 310000, "value": 180000000, "contract": 3, "morale": 88, "fitness": 95, "injury": 0, "form": 88},
+            {"name": "Federico Valverde", "pos": "CM", "ovr": 88, "age": 28, "wage": 240000, "value": 130000000, "contract": 4, "morale": 88, "fitness": 96, "injury": 0, "form": 87},
+            {"name": "Rodrygo Goes", "pos": "RW", "ovr": 86, "age": 25, "wage": 195000, "value": 110000000, "contract": 3, "morale": 85, "fitness": 94, "injury": 0, "form": 85},
+            {"name": "Antonio Rudiger", "pos": "CB", "ovr": 86, "age": 33, "wage": 205000, "value": 32000000, "contract": 1, "morale": 86, "fitness": 93, "injury": 0, "form": 85},
+            {"name": "Thibaut Courtois", "pos": "GK", "ovr": 89, "age": 34, "wage": 230000, "value": 35000000, "contract": 2, "morale": 87, "fitness": 93, "injury": 0, "form": 87},
+            {"name": "Aurelien Tchouameni", "pos": "CDM", "ovr": 85, "age": 26, "wage": 185000, "value": 95000000, "contract": 3, "morale": 84, "fitness": 93, "injury": 0, "form": 84},
+            {"name": "Eduardo Camavinga", "pos": "CM", "ovr": 84, "age": 24, "wage": 170000, "value": 95000000, "contract": 4, "morale": 84, "fitness": 92, "injury": 0, "form": 83},
+            {"name": "Dani Carvajal", "pos": "RB", "ovr": 85, "age": 34, "wage": 165000, "value": 18000000, "contract": 1, "morale": 85, "fitness": 90, "injury": 0, "form": 84},
+            {"name": "Eder Militao", "pos": "CB", "ovr": 84, "age": 28, "wage": 175000, "value": 60000000, "contract": 3, "morale": 83, "fitness": 90, "injury": 0, "form": 83}
           ]
         },
         {
           "id": "bar",
           "name": "Barcelona",
           "stadium": "Spotify Camp Nou",
-          "budget": 45000000,
+          "color": "#a855f7",
+          "budget": 52000000,
           "reputation": 90,
           "tactic": "4-3-3 Hucum",
           "squad": [
-            {"name": "Lamine Yamal", "pos": "RW", "ovr": 88, "age": 19, "wage": 190000, "value": 165000000, "contract": 4, "morale": 89, "fitness": 95, "injury": 0},
-            {"name": "Pedri Gonzalez", "pos": "CM", "ovr": 87, "age": 23, "wage": 180000, "value": 95000000, "contract": 3, "morale": 85, "fitness": 88, "injury": 0},
-            {"name": "Robert Lewandowski", "pos": "ST", "ovr": 86, "age": 38, "wage": 260000, "value": 15000000, "contract": 1, "morale": 83, "fitness": 90, "injury": 0}
+            {"name": "Lamine Yamal", "pos": "RW", "ovr": 88, "age": 19, "wage": 190000, "value": 165000000, "contract": 4, "morale": 90, "fitness": 95, "injury": 0, "form": 89},
+            {"name": "Pedri Gonzalez", "pos": "CM", "ovr": 87, "age": 23, "wage": 180000, "value": 95000000, "contract": 3, "morale": 86, "fitness": 89, "injury": 0, "form": 86},
+            {"name": "Robert Lewandowski", "pos": "ST", "ovr": 86, "age": 38, "wage": 260000, "value": 15000000, "contract": 1, "morale": 84, "fitness": 91, "injury": 0, "form": 85},
+            {"name": "Raphinha", "pos": "LW", "ovr": 86, "age": 29, "wage": 175000, "value": 75000000, "contract": 2, "morale": 86, "fitness": 94, "injury": 0, "form": 86},
+            {"name": "Gavi", "pos": "CM", "ovr": 84, "age": 22, "wage": 155000, "value": 90000000, "contract": 3, "morale": 85, "fitness": 92, "injury": 0, "form": 83},
+            {"name": "Pau Cubarsi", "pos": "CB", "ovr": 83, "age": 19, "wage": 110000, "value": 75000000, "contract": 4, "morale": 85, "fitness": 94, "injury": 0, "form": 83},
+            {"name": "Jules Kounde", "pos": "RB", "ovr": 85, "age": 27, "wage": 165000, "value": 65000000, "contract": 3, "morale": 84, "fitness": 94, "injury": 0, "form": 84},
+            {"name": "Marc-Andre ter Stegen", "pos": "GK", "ovr": 86, "age": 34, "wage": 195000, "value": 25000000, "contract": 2, "morale": 83, "fitness": 91, "injury": 0, "form": 84},
+            {"name": "Dani Olmo", "pos": "CAM", "ovr": 85, "age": 28, "wage": 160000, "value": 65000000, "contract": 4, "morale": 84, "fitness": 90, "injury": 0, "form": 84},
+            {"name": "Frenkie de Jong", "pos": "CDM", "ovr": 85, "age": 29, "wage": 210000, "value": 60000000, "contract": 2, "morale": 82, "fitness": 90, "injury": 0, "form": 83},
+            {"name": "Alejandro Balde", "pos": "LB", "ovr": 82, "age": 23, "wage": 115000, "value": 55000000, "contract": 4, "morale": 82, "fitness": 93, "injury": 0, "form": 81}
           ]
         }
       ]
