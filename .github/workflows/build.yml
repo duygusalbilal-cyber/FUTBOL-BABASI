@@ -1,0 +1,12 @@
+﻿name: EXE
+on: [push]
+jobs:
+  b:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - run: pip install pyinstaller && pyinstaller --onefile --windowed --add-data "data_2026_2027.json;." main.py
+      - uses: actions/upload-artifact@v4
+        with: {name: FutbolMenejer27-EXE, path: dist\main.exe}
