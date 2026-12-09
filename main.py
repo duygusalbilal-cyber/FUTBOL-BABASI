@@ -1,4 +1,12 @@
-﻿import customtkinter as ctk
+﻿from pathlib import Path
+
+def get_local_pack_info() -> str:
+    pack_dir = Path.home() / "Desktop" / "FUTBOL-BABASI_Pack_2.5GB"
+    if not pack_dir.exists():
+        return "Yerel Paket: Yok"
+    total = sum(f.stat().st_size for f in pack_dir.rglob("*") if f.is_file())
+    return f"Yerel Paket: {total / (1024**3):.2f} GB"
+import customtkinter as ctk
 from game_engine import FutbolBabasiEngine, TACTIC_MODIFIERS
 
 ctk.set_appearance_mode("Dark")
@@ -230,7 +238,7 @@ class FutbolBabasiApp(ctk.CTk):
         lg = self.e.get_league()
         self.tac_combo.set(c.get("tactic", "4-2-3-1 Dengeli"))
         self.lbl_b.configure(text=f"Butce: {c['budget']:,} EUR")
-        self.lbl_w.configure(text=f"Hafta {self.e.week} | {lg['name']}")
+        self.lbl_w.configure(text=f"Hafta {self.e.week} | {lg['name']} | {get_local_pack_info()}")
         self.lbl_club_meta.configure(text=f"{c['name']}  |  Stadyum: {c.get('stadium', '-')}  |  Guc: {self.e.club_strength(c)}  |  Kadro: {len(c.get('squad', []))} oyuncu")
 
         self.sq.delete("1.0", "end")
