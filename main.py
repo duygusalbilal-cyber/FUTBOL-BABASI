@@ -1,5 +1,5 @@
 ﻿import customtkinter as ctk
-from game_engine import FutbolBabasiEngine
+from game_engine import FutbolBabasiEngine, TACTIC_MODIFIERS
 
 ctk.set_appearance_mode("Dark")
 ctk.set_default_color_theme("blue")
@@ -8,201 +8,158 @@ ctk.set_default_color_theme("blue")
 class FutbolBabasiApp(ctk.CTk):
     def __init__(self):
         super().__init__()
-        self.engine = FutbolBabasiEngine("data_2026_2027.json", auto_update=True)
-        self.title(f"{self.engine.game_name} - {self.engine.season} (v{self.engine.version})")
-        self.geometry("1220x740")
+        self.e = FutbolBabasiEngine()
+        self.title(f"{self.e.game_name} - {self.e.season} (Kapsamli Surum)")
+        self.geometry("1280x780")
         self._build_ui()
-        self._refresh_all()
+        self._refresh()
 
     def _build_ui(self):
         top = ctk.CTkFrame(self)
         top.pack(fill="x", padx=10, pady=8)
 
-        ctk.CTkLabel(top, text="Lig:", font=ctk.CTkFont(weight="bold")).pack(side="left", padx=(8, 4))
-        league_opts = [f"{lg['name']} ({lg['id']})" for lg in self.engine.leagues]
-        self.league_combo = ctk.CTkComboBox(top, width=230, values=league_opts, command=self._on_league_change)
-        self.league_combo.set(league_opts[0])
-        self.league_combo.pack(side="left", padx=4)
+        l_opts = [f"{l['name']} ({l['id']})" for l in self.e.leagues]
+        self.l_combo = ctk.CTkComboBox(top, width=220, values=l_opts, command=self._on_league)
+        self.l_combo.set(l_opts[0])
+        self.l_combo.pack(side="left", padx=4)
 
-        ctk.CTkLabel(top, text="Kulup:", font=ctk.CTkFont(weight="bold")).pack(side="left", padx=(10, 4))
-        self.club_combo = ctk.CTkComboBox(top, width=200, values=[], command=self._on_club_change)
-        self.club_combo.pack(side="left", padx=4)
+        self.c_combo = ctk.CTkComboBox(top, width=200, values=[], command=self._on_club)
+        self.c_combo.pack(side="left", padx=4)
 
-        self.budget_lbl = ctk.CTkLabel(top, text="", text_color="#22c55e", font=ctk.CTkFont(weight="bold"))
-        self.budget_lbl.pack(side="left", padx=12)
+        self.tac_combo = ctk.CTkComboBox(top, width=165, values=list(TACTIC_MODIFIERS.keys()), command=self._on_tactic)
+        self.tac_combo.pack(side="left", padx=4)
 
-        self.week_lbl = ctk.CTkLabel(top, text="", font=ctk.CTkFont(weight="bold"))
-        self.week_lbl.pack(side="left", padx=8)
+        self.lbl_b = ctk.CTkLabel(top, text="", text_color="#22c55e", font=ctk.CTkFont(weight="bold"))
+        self.lbl_b.pack(side="left", padx=10)
 
-        ctk.CTkButton(top, text="Guncelleme Kontrol", fg_color="#1d4ed8", width=140, command=self._on_update).pack(side="right", padx=6)
-        ctk.CTkButton(top, text="Haftayi Oyna", fg_color="#15803d", width=130, command=self._on_next_week).pack(side="right", padx=6)
+        self.lbl_w = ctk.CTkLabel(top, text="", font=ctk.CTkFont(weight="bold"))
+        self.lbl_w.pack(side="left", padx=8)
 
-        self.tabs = ctk.CTkTabview(self)
-        self.tabs.pack(fill="both", expand=True, padx=10, pady=(0, 10))
+        ctk.CTkButton(top, text="Antrenman", fg_color="#1d4ed8", width=105, command=self._on_train).pack(side="right", padx=4)
+        ctk.CTkButton(top, text="Haftayi Oyna", fg_color="#15803d", width=125, command=self._on_week).pack(side="right", padx=4)
 
-        self.tab_squad = self.tabs.add("Kadro & Lig")
-        self.tab_transfer = self.tabs.add("Transfer Pazari")
+        tabs = ctk.CTkTabview(self)
+        tabs.pack(fill="both", expand=True, padx=10, pady=(0, 10))
+        t1 = tabs.add("Kadro, Taktik & Lig")
+        t2 = tabs.add("Transfer Pazari")
 
-        # --- Kadro & Lig Sekmesi ---
-        mid = ctk.CTkFrame(self.tab_squad)
-        mid.pack(fill="both", expand=True, padx=4, pady=4)
-
-        left = ctk.CTkFrame(mid)
+        left = ctk.CTkFrame(t1)
         left.pack(side="left", fill="both", expand=True, padx=(0, 6), pady=4)
-        ctk.CTkLabel(left, text="Kadro (2026-2027)", font=ctk.CTkFont(weight="bold")).pack(anchor="w", padx=8, pady=4)
-        self.squad_box = ctk.CTkTextbox(left, font=ctk.CTkFont(family="Consolas", size=12))
-        self.squad_box.pack(fill="both", expand=True, padx=8, pady=(0, 6))
+        self.sq = ctk.CTkTextbox(left, font=ctk.CTkFont(family="Consolas", size=12))
+        self.sq.pack(fill="both", expand=True, padx=6, pady=6)
 
-        sell_bar = ctk.CTkFrame(left)
-        sell_bar.pack(fill="x", padx=8, pady=(0, 8))
-        self.sell_combo = ctk.CTkComboBox(sell_bar, width=260, values=[])
-        self.sell_combo.pack(side="left", padx=4)
-        ctk.CTkButton(sell_bar, text="Oyuncu Sat", fg_color="#b91c1c", width=110, command=self._on_sell).pack(side="left", padx=6)
+        act_bar = ctk.CTkFrame(left)
+        act_bar.pack(fill="x", padx=6, pady=(0, 6))
+        self.p_combo = ctk.CTkComboBox(act_bar, width=240, values=[])
+        self.p_combo.pack(side="left", padx=4)
+        ctk.CTkButton(act_bar, text="+2 Yil Sozlesme", fg_color="#0369a1", width=120, command=self._on_renew).pack(side="left", padx=4)
+        ctk.CTkButton(act_bar, text="Sat", fg_color="#b91c1c", width=70, command=self._on_sell).pack(side="left", padx=4)
 
-        right = ctk.CTkFrame(mid)
+        right = ctk.CTkFrame(t1)
         right.pack(side="right", fill="both", expand=True, padx=(6, 0), pady=4)
-        ctk.CTkLabel(right, text="Puan Durumu & Gunluk", font=ctk.CTkFont(weight="bold")).pack(anchor="w", padx=8, pady=4)
-        self.info_box = ctk.CTkTextbox(right, font=ctk.CTkFont(family="Consolas", size=12))
-        self.info_box.pack(fill="both", expand=True, padx=8, pady=(0, 8))
+        self.inf = ctk.CTkTextbox(right, font=ctk.CTkFont(family="Consolas", size=12))
+        self.inf.pack(fill="both", expand=True, padx=6, pady=6)
 
-        # --- Transfer Pazari Sekmesi ---
-        t_top = ctk.CTkFrame(self.tab_transfer)
-        t_top.pack(fill="x", padx=6, pady=6)
+        m_top = ctk.CTkFrame(t2)
+        m_top.pack(fill="x", padx=6, pady=6)
+        self.pos_c = ctk.CTkComboBox(m_top, width=100, values=["ALL", "GK", "CB", "LB", "RB", "CDM", "CM", "CAM", "LW", "RW", "ST"], command=lambda _: self._refresh_market())
+        self.pos_c.set("ALL"); self.pos_c.pack(side="left", padx=4)
+        self.q_e = ctk.CTkEntry(m_top, width=220, placeholder_text="Oyuncu veya kulup ara...")
+        self.q_e.pack(side="left", padx=4)
+        ctk.CTkButton(m_top, text="Ara", width=80, command=self._refresh_market).pack(side="left", padx=4)
 
-        self.pos_combo = ctk.CTkComboBox(
-            t_top, width=110, values=["ALL", "GK", "CB", "LB", "RB", "CDM", "CM", "CAM", "LW", "RW", "ST"], command=lambda _: self._refresh_market()
-        )
-        self.pos_combo.set("ALL")
-        self.pos_combo.pack(side="left", padx=4)
+        self.mkt_box = ctk.CTkTextbox(t2, font=ctk.CTkFont(family="Consolas", size=12))
+        self.mkt_box.pack(fill="both", expand=True, padx=6, pady=4)
 
-        self.ovr_combo = ctk.CTkComboBox(t_top, width=120, values=["0", "75", "80", "85", "88"], command=lambda _: self._refresh_market())
-        self.ovr_combo.set("75")
-        self.ovr_combo.pack(side="left", padx=4)
+        m_bot = ctk.CTkFrame(t2)
+        m_bot.pack(fill="x", padx=6, pady=(0, 6))
+        self.buy_c = ctk.CTkComboBox(m_bot, width=480, values=[])
+        self.buy_c.pack(side="left", padx=4)
+        ctk.CTkButton(m_bot, text="Transferi Bitir", fg_color="#15803d", width=130, command=self._on_buy).pack(side="left", padx=6)
+        self.msg_lbl = ctk.CTkLabel(m_bot, text="", text_color="#38bdf8")
+        self.msg_lbl.pack(side="left", padx=8)
 
-        self.search_entry = ctk.CTkEntry(t_top, width=220, placeholder_text="Oyuncu veya kulup ara...")
-        self.search_entry.pack(side="left", padx=4)
-        ctk.CTkButton(t_top, text="Filtrele", width=90, command=self._refresh_market).pack(side="left", padx=4)
+    def _reload_clubs(self):
+        lg = self.e.get_league()
+        vals = [f"{c['name']} ({c['id']})" for c in lg.get("clubs", [])]
+        self.c_combo.configure(values=vals)
+        cur = self.e.get_club()
+        label = f"{cur['name']} ({cur['id']})"
+        self.c_combo.set(label if label in vals else vals[0])
 
-        self.market_box = ctk.CTkTextbox(self.tab_transfer, height=260, font=ctk.CTkFont(family="Consolas", size=12))
-        self.market_box.pack(fill="both", expand=True, padx=6, pady=4)
+    def _on_league(self, v):
+        self.e.set_league(v.split("(")[-1].rstrip(")"))
+        self._reload_clubs(); self._refresh()
 
-        t_act = ctk.CTkFrame(self.tab_transfer)
-        t_act.pack(fill="x", padx=6, pady=(0, 8))
-        self.market_target_combo = ctk.CTkComboBox(t_act, width=480, values=[])
-        self.market_target_combo.pack(side="left", padx=4)
-        ctk.CTkButton(t_act, text="Transferi Tamamla", fg_color="#15803d", width=150, command=self._on_buy).pack(side="left", padx=8)
-        self.transfer_msg_lbl = ctk.CTkLabel(t_act, text="", text_color="#38bdf8")
-        self.transfer_msg_lbl.pack(side="left", padx=10)
+    def _on_club(self, v):
+        self.e.selected_club_id = v.split("(")[-1].rstrip(")")
+        self.e.save_career(); self._refresh()
 
-    def _reload_club_options(self):
-        lg = self.engine.get_league()
-        opts = [f"{c['name']} ({c['id']})" for c in lg.get("clubs", [])]
-        self.club_combo.configure(values=opts)
-        cur = self.engine.get_club()
-        cur_label = f"{cur['name']} ({cur['id']})"
-        if cur_label in opts:
-            self.club_combo.set(cur_label)
-        elif opts:
-            self.club_combo.set(opts[0])
-            self.engine.selected_club_id = opts[0].split("(")[-1].rstrip(")")
+    def _on_tactic(self, v):
+        self.e.set_tactic(v); self._refresh()
 
-    def _on_league_change(self, choice: str):
-        lid = choice.split("(")[-1].rstrip(")")
-        self.engine.set_league(lid)
-        self._reload_club_options()
-        self._refresh_all()
+    def _on_train(self):
+        self.msg_lbl.configure(text=self.e.train_squad()); self._refresh()
 
-    def _on_club_change(self, choice: str):
-        cid = choice.split("(")[-1].rstrip(")")
-        self.engine.selected_club_id = cid
-        self._refresh_all()
+    def _on_week(self):
+        self.e.simulate_week(); self._refresh()
 
-    def _on_next_week(self):
-        self.engine.simulate_week()
-        self._refresh_all()
-
-    def _on_update(self):
-        msg = self.engine.run_auto_update()
-        self.transfer_msg_lbl.configure(text=msg)
-        self.title(f"{self.engine.game_name} - {self.engine.season} (v{self.engine.version})")
-        self._reload_club_options()
-        self._refresh_all()
+    def _on_renew(self):
+        p_name = self.p_combo.get().split(" | ")[0]
+        ok, m = self.e.renew_contract(p_name)
+        self.msg_lbl.configure(text=m, text_color="#22c55e" if ok else "#f87171"); self._refresh()
 
     def _on_sell(self):
-        sel = self.sell_combo.get()
-        if not sel:
-            return
-        p_name = sel.split(" | ")[0]
-        ok, msg = self.engine.sell_player(p_name)
-        self.transfer_msg_lbl.configure(text=msg, text_color="#22c55e" if ok else "#f87171")
-        self._refresh_all()
+        p_name = self.p_combo.get().split(" | ")[0]
+        ok, m = self.e.sell_player(p_name)
+        self.msg_lbl.configure(text=m, text_color="#22c55e" if ok else "#f87171"); self._refresh()
 
     def _on_buy(self):
-        sel = self.market_target_combo.get()
-        if not sel or "||" not in sel:
+        sel = self.buy_c.get()
+        if "||" not in sel:
             return
-        left_part, seller_id = sel.split("||", 1)
-        p_name = left_part.split(" | ")[1].strip()
-        ok, msg = self.engine.buy_player(seller_id.strip(), p_name)
-        self.transfer_msg_lbl.configure(text=msg, text_color="#22c55e" if ok else "#f87171")
-        self._refresh_all()
+        left_p, sid = sel.split("||", 1)
+        p_name = left_p.split(" | ")[1].strip()
+        ok, m = self.e.buy_player(sid.strip(), p_name)
+        self.msg_lbl.configure(text=m, text_color="#22c55e" if ok else "#f87171"); self._refresh()
 
     def _refresh_market(self):
-        pos = self.pos_combo.get() or "ALL"
-        min_ovr = int(self.ovr_combo.get() or "0")
-        q = self.search_entry.get() or ""
-        items = self.engine.list_market_players(pos_filter=pos, min_ovr=min_ovr, search_query=q)
+        items = self.e.list_market_players(self.pos_c.get() or "ALL", 0, self.q_e.get() or "")
+        self.mkt_box.delete("1.0", "end")
+        vals = []
+        for it in items[:80]:
+            p, s, fee = it["player"], it["seller"], it["fee"]
+            self.mkt_box.insert("end", f"{p['pos']:3s} | OVR {p['ovr']} | {p['name']:22s} | {s['name']:18s} | {fee:,} EUR\n")
+            vals.append(f"OVR {p['ovr']} | {p['name']} ({s['name']}) | {fee:,} EUR ||{s['id']}")
+        self.buy_c.configure(values=vals)
+        if vals:
+            self.buy_c.set(vals[0])
 
-        self.market_box.delete("1.0", "end")
-        combo_vals = []
-        for item in items[:80]:
-            p = item["player"]
-            s = item["seller"]
-            lg = item["league"]
-            fee = item["fee"]
-            line = f"{p['pos']:3s} | {p['name']:22s} | OVR {p['ovr']} | {s['name']:18s} ({lg['id'].upper()}) | Bonservis: {fee:,} EUR"
-            self.market_box.insert("end", line + "\n")
-            combo_vals.append(f"OVR {p['ovr']} | {p['name']} ({s['name']}) | {fee:,} EUR ||{s['id']}")
+    def _refresh(self):
+        self._reload_clubs()
+        c = self.e.get_club()
+        lg = self.e.get_league()
+        self.tac_combo.set(c.get("tactic", "4-2-3-1 Dengeli"))
+        self.lbl_b.configure(text=f"Butce: {c['budget']:,} EUR")
+        self.lbl_w.configure(text=f"Hafta {self.e.week} | {lg['name']}")
 
-        self.market_target_combo.configure(values=combo_vals)
-        if combo_vals:
-            self.market_target_combo.set(combo_vals[0])
-        else:
-            self.market_target_combo.set("")
+        self.sq.delete("1.0", "end")
+        p_vals = []
+        for p in c.get("squad", []):
+            inj = f"SAK({p['injury']}h)" if int(p.get("injury", 0)) > 0 else "HAZIR"
+            self.sq.insert("end", f"{p['pos']:3s} | OVR {p['ovr']} | Kond {p.get('fitness',90)}% | Mor {p.get('morale',80)} | {inj:8s} | {p['name']:20s} | {p['contract']}y\n")
+            p_vals.append(f"{p['name']} | {p['pos']} OVR {p['ovr']}")
+        self.p_combo.configure(values=p_vals)
+        if p_vals:
+            self.p_combo.set(p_vals[0])
 
-    def _refresh_all(self):
-        club = self.engine.get_club()
-        lg = self.engine.get_league()
-        self.budget_lbl.configure(text=f"Butce: {club['budget']:,} EUR")
-        self.week_lbl.configure(text=f"Hafta: {self.engine.week} | {lg['name']}")
-
-        self.squad_box.delete("1.0", "end")
-        sell_vals = []
-        for p in club.get("squad", []):
-            self.squad_box.insert(
-                "end",
-                f"{p['pos']:3s} | OVR {p['ovr']} | Yas {p['age']} | {p['name']:22s} | Maas: {p['wage']:,} | Deger: {p['value']:,} EUR\n",
-            )
-            sell_vals.append(f"{p['name']} | Satis: {max(500000, int(p['value'] * 0.25)):,} EUR")
-
-        self.sell_combo.configure(values=sell_vals)
-        if sell_vals:
-            self.sell_combo.set(sell_vals[0])
-        else:
-            self.sell_combo.set("")
-
-        self.info_box.delete("1.0", "end")
-        self.info_box.insert("end", f"=== {lg['name'].upper()} PUAN DURUMU ===\n")
-        for idx, row in enumerate(self.engine.sorted_table(), start=1):
-            av = row["gf"] - row["ga"]
-            self.info_box.insert(
-                "end",
-                f"{idx:2d}. {row['name']:20s} O:{row['played']:2d} G:{row['w']:2d} B:{row['d']:2d} M:{row['l']:2d} AV:{av:+3d} P:{row['pts']:2d}\n",
-            )
-
-        self.info_box.insert("end", "\n=== SON OLAYLAR & GUNCELLENME ===\n")
-        for line in self.engine.history[-10:]:
-            self.info_box.insert("end", line + "\n")
+        self.inf.delete("1.0", "end")
+        self.inf.insert("end", f"=== {lg['name'].upper()} PUAN DURUMU ===\n")
+        for i, r in enumerate(self.e.sorted_table(), 1):
+            self.inf.insert("end", f"{i:2d}. {r['name']:18s} O:{r['played']:2d} G:{r['w']:2d} B:{r['d']:2d} M:{r['l']:2d} AV:{r['gf']-r['ga']:+3d} P:{r['pts']:2d}\n")
+        self.inf.insert("end", "\n=== GUNLUK & MACLAR ===\n")
+        for h in self.e.history[-10:]:
+            self.inf.insert("end", h + "\n")
 
         self._refresh_market()
 

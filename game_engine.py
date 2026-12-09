@@ -1,258 +1,245 @@
-﻿import json
-import random
+﻿import json, random, sys
 from pathlib import Path
-from auto_updater import check_and_apply_updates, ensure_local_data_file
 
+TACTIC_MODIFIERS = {
+    "4-3-3 Hucum": {"atk": 4.0, "def": -2.0, "fit_drain": 7},
+    "4-2-3-1 Dengeli": {"atk": 1.5, "def": 1.5, "fit_drain": 5},
+    "4-4-2 Kontra": {"atk": -1.0, "def": 4.0, "fit_drain": 5},
+    "3-5-2": {"atk": 2.5, "def": 0.5, "fit_drain": 6},
+}
+
+def resolve_path(filename: str) -> Path:
+    candidates = []
+    if getattr(sys, "frozen", False):
+        candidates.append(Path(sys.executable).resolve().parent / filename)
+        mp = getattr(sys, "_MEIPASS", None)
+        if mp:
+            candidates.append(Path(mp) / filename)
+    candidates.append(Path.cwd() / filename)
+    candidates.append(Path(__file__).resolve().parent / filename)
+    for c in candidates:
+        if c.exists():
+            return c
+    return Path(filename)
 
 class FutbolBabasiEngine:
-    def __init__(self, path: str = "data_2026_2027.json", auto_update: bool = True):
-        self.filename = path
-        self.data_path = ensure_local_data_file(path)
-        self.update_status = "Baslatiliyor..."
-
-        raw = None
-        if auto_update:
-            updated, status_msg, remote_raw = check_and_apply_updates(filename=path)
-            self.update_status = status_msg
-            if remote_raw is not None and updated:
-                raw = remote_raw
-
-        if raw is None:
-            raw = json.loads(self.data_path.read_text(encoding="utf-8-sig"))
+    def __init__(self, path: str = "data_2026_2027.json"):
+        self.save_path = (Path(sys.executable).resolve().parent if getattr(sys, "frozen", False) else Path(__file__).resolve().parent) / "career_save_2026_27.json"
+        if self.save_path.exists():
+            raw = json.loads(self.save_path.read_text(encoding="utf-8-sig"))
+            self.loaded_save = True
+        else:
+            raw = json.loads(resolve_path(path).read_text(encoding="utf-8-sig"))
+            self.loaded_save = False
 
         self.game_name = raw.get("game_name", "FUTBOL-BABASI")
-        self.version = raw.get("version", "2026.27.1")
+        self.version = raw.get("version", "2026.27.2")
         self.season = raw.get("season", "2026-2027")
         self.week = int(raw.get("starting_week", 1))
         self.leagues = raw.get("leagues", [])
+        self.selected_league_id = raw.get("selected_league_id", self.leagues[0]["id"])
+        lg = self.get_league()
+        self.selected_club_id = raw.get("selected_club_id", lg["clubs"][0]["id"])
 
-        self.selected_league_id = self.leagues[0]["id"] if self.leagues else "tsl"
-        first_league = self.get_league()
-        self.selected_club_id = first_league["clubs"][0]["id"] if first_league and first_league.get("clubs") else ""
+        self.standings = raw.get("standings") or {
+            l["id"]: {c["id"]: {"name": c["name"], "played": 0, "w": 0, "d": 0, "l": 0, "gf": 0, "ga": 0, "pts": 0} for c in l.get("clubs", [])}
+            for l in self.leagues
+        }
+        self.history = raw.get("history") or [f"{self.game_name} ({self.season}) kariyeri basladi."]
 
-        self.standings: dict[str, dict[str, dict]] = {}
-        for lg in self.leagues:
-            self.standings[lg["id"]] = {
-                c["id"]: {"name": c["name"], "played": 0, "w": 0, "d": 0, "l": 0, "gf": 0, "ga": 0, "pts": 0}
-                for c in lg.get("clubs", [])
-            }
-
-        self.history: list[str] = [f"{self.game_name} ({self.season} | v{self.version}) - {self.update_status}"]
-
-    def save_data(self):
+    def save_career(self):
         payload = {
             "game_name": self.game_name,
             "version": self.version,
             "season": self.season,
             "starting_week": self.week,
+            "selected_league_id": self.selected_league_id,
+            "selected_club_id": self.selected_club_id,
             "leagues": self.leagues,
+            "standings": self.standings,
+            "history": self.history[-150:],
         }
-        self.data_path.parent.mkdir(parents=True, exist_ok=True)
-        self.data_path.write_text(json.dumps(payload, indent=2, ensure_ascii=False), encoding="utf-8-sig")
+        self.save_path.write_text(json.dumps(payload, indent=2, ensure_ascii=False), encoding="utf-8")
 
-    def run_auto_update(self) -> str:
-        updated, msg, remote_raw = check_and_apply_updates(current_version=self.version, filename=self.filename)
-        self.update_status = msg
-        if updated and remote_raw is not None:
-            self.version = str(remote_raw.get("version", self.version))
-            self.season = str(remote_raw.get("season", self.season))
-            self.leagues = remote_raw.get("leagues", self.leagues)
-            for lg in self.leagues:
-                self.standings.setdefault(lg["id"], {})
-                for c in lg.get("clubs", []):
-                    self.standings[lg["id"]].setdefault(
-                        c["id"],
-                        {"name": c["name"], "played": 0, "w": 0, "d": 0, "l": 0, "gf": 0, "ga": 0, "pts": 0},
-                    )
-        self.history.append(f"[GUNCELLENME] {msg}")
-        return msg
+    def get_league(self, lid=None):
+        target = lid or self.selected_league_id
+        return next((l for l in self.leagues if l["id"] == target), self.leagues[0])
 
-    def get_league(self, league_id: str | None = None) -> dict:
-        lid = league_id or self.selected_league_id
-        for lg in self.leagues:
-            if lg["id"] == lid:
-                return lg
-        return self.leagues[0]
-
-    def set_league(self, league_id: str):
-        lg = self.get_league(league_id)
-        self.selected_league_id = lg["id"]
+    def set_league(self, lid):
+        self.selected_league_id = lid
+        lg = self.get_league(lid)
         if lg.get("clubs"):
             self.selected_club_id = lg["clubs"][0]["id"]
+        self.save_career()
 
-    def all_clubs(self) -> list[tuple[dict, dict]]:
-        result = []
-        for lg in self.leagues:
-            for c in lg.get("clubs", []):
-                result.append((lg, c))
-        return result
+    def all_clubs(self):
+        return [(l, c) for l in self.leagues for c in l.get("clubs", [])]
 
-    def get_club(self, club_id: str | None = None) -> dict:
-        cid = club_id or self.selected_club_id
+    def get_club(self, cid=None):
+        target = cid or self.selected_club_id
         for _, c in self.all_clubs():
-            if c["id"] == cid:
+            if c["id"] == target:
                 return c
-        lg = self.get_league()
-        return lg["clubs"][0]
+        return self.get_league()["clubs"][0]
 
-    def find_club_league(self, club_id: str) -> dict | None:
-        for lg, c in self.all_clubs():
-            if c["id"] == club_id:
-                return lg
-        return None
+    def set_tactic(self, tactic_name: str):
+        club = self.get_club()
+        if tactic_name in TACTIC_MODIFIERS:
+            club["tactic"] = tactic_name
+            self.history.append(f"[TAKTIK] {club['name']} dizilisini '{tactic_name}' olarak guncelledi.")
+            self.save_career()
+
+    def renew_contract(self, player_name: str) -> tuple[bool, str]:
+        club = self.get_club()
+        p = next((x for x in club.get("squad", []) if x["name"] == player_name), None)
+        if not p:
+            return False, "Oyuncu bulunamadi."
+        bonus = int(p.get("wage", 50000) * 6)
+        if club["budget"] < bonus:
+            return False, f"Sozlesme imzasi icin {bonus:,} EUR gerekli."
+        club["budget"] -= bonus
+        p["contract"] = int(p.get("contract", 2)) + 2
+        p["wage"] = int(p.get("wage", 50000) * 1.12)
+        p["morale"] = min(100, int(p.get("morale", 80)) + 8)
+        msg = f"[SOZLESME] {p['name']} sozlesmesini +2 yil uzatti (Imza: {bonus:,} EUR)."
+        self.history.append(msg)
+        self.save_career()
+        return True, msg
+
+    def train_squad(self) -> str:
+        club = self.get_club()
+        cost = 350000
+        if club["budget"] < cost:
+            return f"Antrenman kampi icin {cost:,} EUR butce gerekli."
+        club["budget"] -= cost
+        for p in club.get("squad", []):
+            p["fitness"] = min(100, int(p.get("fitness", 90)) + 7)
+            p["morale"] = min(100, int(p.get("morale", 80)) + 3)
+            if random.random() < 0.12 and p["ovr"] < 94:
+                p["ovr"] += 1
+        msg = f"[ANTRENMAN] {club['name']} takimi kondisyon ve moral depoladi (-{cost:,} EUR)."
+        self.history.append(msg)
+        self.save_career()
+        return msg
 
     def club_strength(self, club: dict) -> float:
-        squad = club.get("squad", [])
+        squad = [p for p in club.get("squad", []) if int(p.get("injury", 0)) <= 0] or club.get("squad", [])
         if not squad:
             return float(club.get("reputation", 75))
-        avg_ovr = sum(p["ovr"] for p in squad) / len(squad)
-        return round(avg_ovr * 0.75 + club.get("reputation", 75) * 0.25, 2)
+        eff_scores = []
+        for p in squad:
+            fit_mult = 0.75 + (int(p.get("fitness", 90)) / 100.0) * 0.25
+            mor_mult = 0.85 + (int(p.get("morale", 80)) / 100.0) * 0.15
+            eff_scores.append(p["ovr"] * fit_mult * mor_mult)
+        tmod = TACTIC_MODIFIERS.get(club.get("tactic", "4-2-3-1 Dengeli"), {"atk": 0, "def": 0})
+        return round((sum(eff_scores) / len(eff_scores)) * 0.75 + club.get("reputation", 75) * 0.25 + (tmod["atk"] + tmod["def"]) * 0.4, 2)
 
     def transfer_fee(self, player: dict) -> int:
         return max(1000000, int(player.get("value", 4000000) * 0.30))
 
-    def list_market_players(self, pos_filter: str = "ALL", min_ovr: int = 0, search_query: str = "") -> list[dict]:
-        buyer_id = self.selected_club_id
-        q = search_query.strip().lower()
-        market = []
+    def list_market_players(self, pos="ALL", min_ovr=0, q=""):
+        ql = q.strip().lower()
+        out = []
         for lg, club in self.all_clubs():
-            if club["id"] == buyer_id:
+            if club["id"] == self.selected_club_id:
                 continue
             for p in club.get("squad", []):
-                if pos_filter != "ALL" and p["pos"] != pos_filter:
+                if pos != "ALL" and p["pos"] != pos:
                     continue
                 if p["ovr"] < min_ovr:
                     continue
-                if q and q not in p["name"].lower() and q not in club["name"].lower() and q not in lg["name"].lower():
+                if ql and ql not in p["name"].lower() and ql not in club["name"].lower():
                     continue
-                fee = self.transfer_fee(p)
-                market.append({
-                    "player": p,
-                    "seller": club,
-                    "league": lg,
-                    "fee": fee,
-                })
-        market.sort(key=lambda item: (-item["player"]["ovr"], item["fee"]))
-        return market
+                out.append({"player": p, "seller": club, "league": lg, "fee": self.transfer_fee(p)})
+        out.sort(key=lambda x: (-x["player"]["ovr"], x["fee"]))
+        return out
 
-    def buy_player(self, seller_id: str, player_name: str) -> tuple[bool, str]:
-        buyer = self.get_club(self.selected_club_id)
-        if buyer["id"] == seller_id:
-            return False, "Kendi oyuncunuzu tekrar satin alamazsiniz."
+    def buy_player(self, seller_id: str, player_name: str):
+        buyer = self.get_club()
         seller = self.get_club(seller_id)
-        player = next((p for p in seller.get("squad", []) if p["name"] == player_name), None)
-        if not player:
+        p = next((x for x in seller.get("squad", []) if x["name"] == player_name), None)
+        if not p:
             return False, "Oyuncu bulunamadi."
-
-        fee = self.transfer_fee(player)
-        weekly_wage = int(player.get("wage", 30000))
+        fee = self.transfer_fee(p)
         if buyer["budget"] < fee:
-            return False, f"Bonservis icin butce yetersiz ({fee:,} EUR gerekli)."
-        if buyer["budget"] < fee + weekly_wage * 4:
-            return False, f"4 haftalik maas + bonservis icin en az {fee + weekly_wage * 4:,} EUR gerekli."
-
+            return False, f"Butce yetersiz ({fee:,} EUR gerekli)."
         buyer["budget"] -= fee
         seller["budget"] += fee
-        seller["squad"].remove(player)
-        buyer["squad"].append(player)
-        self.save_data()
-
-        msg = f"[TRANSFER] {player['name']} ({player['pos']}, OVR {player['ovr']}) -> {buyer['name']} | {seller['name']}'den {fee:,} EUR"
+        seller["squad"].remove(p)
+        p["morale"] = 86
+        buyer["squad"].append(p)
+        msg = f"[TRANSFER] {p['name']} ({p['pos']}, OVR {p['ovr']}) -> {buyer['name']} ({fee:,} EUR)"
         self.history.append(msg)
+        self.save_career()
         return True, msg
 
-    def sell_player(self, player_name: str) -> tuple[bool, str]:
-        club = self.get_club(self.selected_club_id)
-        squad = club.get("squad", [])
-        if len(squad) <= 3:
+    def sell_player(self, player_name: str):
+        club = self.get_club()
+        if len(club.get("squad", [])) <= 3:
             return False, "Kadroda en az 3 oyuncu kalmali."
-        player = next((p for p in squad if p["name"] == player_name), None)
-        if not player:
-            return False, "Oyuncu kadroda bulunamadi."
-
-        sale_price = max(500000, int(player.get("value", 3000000) * 0.25))
-        squad.remove(player)
-        club["budget"] += sale_price
-        self.save_data()
-
-        msg = f"[SATIS] {player['name']} ({club['name']}) serbest/havuz takimina {sale_price:,} EUR karsiliginda satildi."
+        p = next((x for x in club.get("squad", []) if x["name"] == player_name), None)
+        if not p:
+            return False, "Oyuncu bulunamadi."
+        price = max(500000, int(p.get("value", 3000000) * 0.25))
+        club["squad"].remove(p)
+        club["budget"] += price
+        msg = f"[SATIS] {p['name']} -> {price:,} EUR karsiliginda satildi."
         self.history.append(msg)
+        self.save_career()
         return True, msg
 
-    def _ai_transfer_tick(self):
-        all_c = self.all_clubs()
-        if len(all_c) < 2:
-            return
-        for _ in range(2):
-            _, buyer = random.choice(all_c)
-            _, seller = random.choice(all_c)
-            if buyer["id"] == seller["id"] or buyer["id"] == self.selected_club_id:
-                continue
-            if len(seller.get("squad", [])) <= 3:
-                continue
-            cand = random.choice(seller["squad"])
-            fee = self.transfer_fee(cand)
-            if buyer["budget"] >= fee + 5000000 and cand["ovr"] >= 78:
-                buyer["budget"] -= fee
-                seller["budget"] += fee
-                seller["squad"].remove(cand)
-                buyer["squad"].append(cand)
-                self.history.append(f"[AI TRANSFER] {cand['name']} -> {buyer['name']} ({seller['name']}, {fee:,} EUR)")
-                break
-
-    def simulate_week(self) -> list[str]:
-        week_logs: list[str] = []
-
+    def simulate_week(self):
         for lg in self.leagues:
             clubs = lg.get("clubs", [])
             pool = clubs[:]
             random.shuffle(pool)
-            lg_table = self.standings.setdefault(lg["id"], {})
+            lg_st = self.standings.setdefault(lg["id"], {})
             for i in range(0, len(pool) - 1, 2):
                 h, a = pool[i], pool[i + 1]
-                hg = max(0, int(round((self.club_strength(h) - self.club_strength(a) + 9) / 8 + random.uniform(-0.8, 1.3))))
-                ag = max(0, int(round((self.club_strength(a) - self.club_strength(h) + 8) / 8 + random.uniform(-0.8, 1.2))))
+                h_t = TACTIC_MODIFIERS.get(h.get("tactic", "4-2-3-1 Dengeli"), {"atk": 0, "def": 0})
+                a_t = TACTIC_MODIFIERS.get(a.get("tactic", "4-2-3-1 Dengeli"), {"atk": 0, "def": 0})
+                h_pow = self.club_strength(h) + h_t["atk"] * 0.45 - a_t["def"] * 0.35 + random.uniform(-5, 7)
+                a_pow = self.club_strength(a) + a_t["atk"] * 0.45 - h_t["def"] * 0.35 + random.uniform(-6, 6)
+                hg = max(0, int(round((h_pow - a_pow + 9) / 8 + random.uniform(-0.7, 1.3))))
+                ag = max(0, int(round((a_pow - h_pow + 8) / 8 + random.uniform(-0.7, 1.2))))
 
-                hs = lg_table.setdefault(h["id"], {"name": h["name"], "played": 0, "w": 0, "d": 0, "l": 0, "gf": 0, "ga": 0, "pts": 0})
-                as_ = lg_table.setdefault(a["id"], {"name": a["name"], "played": 0, "w": 0, "d": 0, "l": 0, "gf": 0, "ga": 0, "pts": 0})
-                hs["played"] += 1
-                as_["played"] += 1
-                hs["gf"] += hg
-                hs["ga"] += ag
-                as_["gf"] += ag
-                as_["ga"] += hg
+                hs = lg_st.setdefault(h["id"], {"name": h["name"], "played": 0, "w": 0, "d": 0, "l": 0, "gf": 0, "ga": 0, "pts": 0})
+                as_ = lg_st.setdefault(a["id"], {"name": a["name"], "played": 0, "w": 0, "d": 0, "l": 0, "gf": 0, "ga": 0, "pts": 0})
+                hs["played"] += 1; as_["played"] += 1
+                hs["gf"] += hg; hs["ga"] += ag; as_["gf"] += ag; as_["ga"] += hg
 
                 if hg > ag:
-                    hs["w"] += 1
-                    hs["pts"] += 3
-                    as_["l"] += 1
+                    hs["w"] += 1; hs["pts"] += 3; as_["l"] += 1
                 elif ag > hg:
-                    as_["w"] += 1
-                    as_["pts"] += 3
-                    hs["l"] += 1
+                    as_["w"] += 1; as_["pts"] += 3; hs_["l"] += 1
                 else:
-                    hs["d"] += 1
-                    as_["d"] += 1
-                    hs["pts"] += 1
-                    as_["pts"] += 1
+                    hs["d"] += 1; as_["d"] += 1; hs["pts"] += 1; as_["pts"] += 1
 
-                line = f"[{lg['id'].upper()} H{self.week}] {h['name']} {hg} - {a['name']} {ag}"
-                week_logs.append(line)
+                scorers = [p["name"] for p in h.get("squad", []) if p["pos"] in ("ST", "LW", "RW", "CAM", "CM")]
+                line = f"[{lg['id'].upper()} H{self.week}] {h['name']} {hg} - {ag} {a['name']}"
+                if hg > 0 and scorers:
+                    line += f" (Gol: {random.choice(scorers)})"
                 if lg["id"] == self.selected_league_id:
                     self.history.append(line)
 
         for _, c in self.all_clubs():
-            weekly_wage = sum(p.get("wage", 25000) for p in c.get("squad", [])) // 4
-            matchday_income = int(c.get("reputation", 75) * 22000)
-            c["budget"] += matchday_income - weekly_wage
+            tmod = TACTIC_MODIFIERS.get(c.get("tactic", "4-2-3-1 Dengeli"), {"fit_drain": 5})
+            wage = sum(p.get("wage", 25000) for p in c.get("squad", [])) // 4
+            income = int(c.get("reputation", 75) * 24000)
+            c["budget"] += income - wage
+            for p in c.get("squad", []):
+                if int(p.get("injury", 0)) > 0:
+                    p["injury"] = max(0, int(p["injury"]) - 1)
+                else:
+                    p["fitness"] = max(55, int(p.get("fitness", 90)) - tmod["fit_drain"])
+                if random.random() < 0.03:
+                    p["injury"] = random.randint(1, 3)
+                    if c["id"] == self.selected_club_id:
+                        self.history.append(f"[SAKATLIK] {p['name']} {p['injury']} hafta sakatlandi.")
 
-        self._ai_transfer_tick()
         self.week += 1
-        self.save_data()
-        return week_logs
+        self.save_career()
 
-    def sorted_table(self, league_id: str | None = None) -> list[dict]:
-        lid = league_id or self.selected_league_id
-        rows = list(self.standings.get(lid, {}).values())
+    def sorted_table(self, lid=None):
+        rows = list(self.standings.get(lid or self.selected_league_id, {}).values())
         return sorted(rows, key=lambda x: (x["pts"], x["gf"] - x["ga"], x["gf"]), reverse=True)
-
