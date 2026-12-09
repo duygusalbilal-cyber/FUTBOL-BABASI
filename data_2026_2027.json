@@ -1,33 +1,358 @@
 ﻿{
   "game_name": "FUTBOL-BABASI",
+  "version": "2026.27.1",
   "season": "2026-2027",
   "starting_week": 1,
-  "clubs": [
-    {"id": "gs", "name": "Galatasaray", "budget": 18500000, "reputation": 86, "squad": [
-      {"name": "Victor Osimhen", "pos": "ST", "ovr": 88, "age": 27, "wage": 180000, "value": 75000000},
-      {"name": "Mauro Icardi", "pos": "ST", "ovr": 84, "age": 33, "wage": 150000, "value": 16000000},
-      {"name": "Lucas Torreira", "pos": "CDM", "ovr": 83, "age": 30, "wage": 95000, "value": 18000000},
-      {"name": "Baris Alper Yilmaz", "pos": "RW", "ovr": 81, "age": 26, "wage": 70000, "value": 24000000}
-    ]},
-    {"id": "fb", "name": "Fenerbahce", "budget": 17000000, "reputation": 85, "squad": [
-      {"name": "Fred Rodrigues", "pos": "CM", "ovr": 82, "age": 33, "wage": 100000, "value": 12000000},
-      {"name": "Youssef En-Nesyri", "pos": "ST", "ovr": 81, "age": 29, "wage": 95000, "value": 22000000},
-      {"name": "Irfan Can Kahveci", "pos": "RW", "ovr": 80, "age": 31, "wage": 75000, "value": 11000000}
-    ]},
-    {"id": "bjk", "name": "Besiktas", "budget": 12000000, "reputation": 82, "squad": [
-      {"name": "Rafa Silva", "pos": "CAM", "ovr": 83, "age": 33, "wage": 110000, "value": 14000000},
-      {"name": "Gedson Fernandes", "pos": "CM", "ovr": 81, "age": 27, "wage": 80000, "value": 18000000},
-      {"name": "Semih Kilicsoy", "pos": "LW", "ovr": 79, "age": 21, "wage": 50000, "value": 17000000}
-    ]},
-    {"id": "ts", "name": "Trabzonspor", "budget": 9500000, "reputation": 80, "squad": [
-      {"name": "Ugurcan Cakir", "pos": "GK", "ovr": 81, "age": 30, "wage": 75000, "value": 11000000},
-      {"name": "Stefan Savic", "pos": "CB", "ovr": 79, "age": 35, "wage": 70000, "value": 3000000},
-      {"name": "Edin Visca", "pos": "RW", "ovr": 78, "age": 36, "wage": 65000, "value": 2500000}
-    ]},
-    {"id": "sam", "name": "Samsunspor", "budget": 6800000, "reputation": 76, "squad": [
-      {"name": "Carlo Holse", "pos": "CAM", "ovr": 76, "age": 27, "wage": 32000, "value": 4500000},
-      {"name": "Olivier Ntcham", "pos": "CM", "ovr": 76, "age": 30, "wage": 35000, "value": 3800000},
-      {"name": "Okan Kocuk", "pos": "GK", "ovr": 74, "age": 31, "wage": 25000, "value": 1800000}
-    ]}
+  "leagues": [
+    {
+      "id": "tsl",
+      "name": "Trendyol Super Lig 2026-27",
+      "country": "Turkiye",
+      "clubs": [
+        {
+          "id": "gs",
+          "name": "Galatasaray",
+          "budget": 24000000,
+          "reputation": 86,
+          "transfer_listed": [],
+          "squad": [
+            {"name": "Victor Osimhen", "pos": "ST", "ovr": 88, "age": 27, "wage": 180000, "value": 75000000},
+            {"name": "Mauro Icardi", "pos": "ST", "ovr": 84, "age": 33, "wage": 150000, "value": 16000000},
+            {"name": "Lucas Torreira", "pos": "CDM", "ovr": 83, "age": 30, "wage": 95000, "value": 18000000},
+            {"name": "Baris Alper Yilmaz", "pos": "RW", "ovr": 81, "age": 26, "wage": 70000, "value": 24000000},
+            {"name": "Davinson Sanchez", "pos": "CB", "ovr": 82, "age": 30, "wage": 85000, "value": 19000000},
+            {"name": "Gunay Guvenc", "pos": "GK", "ovr": 77, "age": 35, "wage": 45000, "value": 1500000}
+          ]
+        },
+        {
+          "id": "fb",
+          "name": "Fenerbahce",
+          "budget": 22500000,
+          "reputation": 85,
+          "transfer_listed": [],
+          "squad": [
+            {"name": "Fred Rodrigues", "pos": "CM", "ovr": 82, "age": 33, "wage": 100000, "value": 12000000},
+            {"name": "Youssef En-Nesyri", "pos": "ST", "ovr": 81, "age": 29, "wage": 95000, "value": 22000000},
+            {"name": "Irfan Can Kahveci", "pos": "RW", "ovr": 80, "age": 31, "wage": 75000, "value": 11000000},
+            {"name": "Jayden Oosterwolde", "pos": "LB", "ovr": 79, "age": 25, "wage": 60000, "value": 15000000},
+            {"name": "Dominik Livakovic", "pos": "GK", "ovr": 81, "age": 31, "wage": 80000, "value": 11000000}
+          ]
+        },
+        {
+          "id": "bjk",
+          "name": "Besiktas",
+          "budget": 15000000,
+          "reputation": 82,
+          "transfer_listed": [],
+          "squad": [
+            {"name": "Rafa Silva", "pos": "CAM", "ovr": 83, "age": 33, "wage": 110000, "value": 14000000},
+            {"name": "Gedson Fernandes", "pos": "CM", "ovr": 81, "age": 27, "wage": 80000, "value": 18000000},
+            {"name": "Semih Kilicsoy", "pos": "LW", "ovr": 79, "age": 21, "wage": 50000, "value": 17000000},
+            {"name": "Mert Gunok", "pos": "GK", "ovr": 78, "age": 37, "wage": 55000, "value": 1200000}
+          ]
+        },
+        {
+          "id": "ts",
+          "name": "Trabzonspor",
+          "budget": 11000000,
+          "reputation": 80,
+          "transfer_listed": [],
+          "squad": [
+            {"name": "Ugurcan Cakir", "pos": "GK", "ovr": 81, "age": 30, "wage": 75000, "value": 11000000},
+            {"name": "Stefan Savic", "pos": "CB", "ovr": 79, "age": 35, "wage": 70000, "value": 3000000},
+            {"name": "Edin Visca", "pos": "RW", "ovr": 78, "age": 36, "wage": 65000, "value": 2500000}
+          ]
+        },
+        {
+          "id": "sam",
+          "name": "Samsunspor",
+          "budget": 8000000,
+          "reputation": 76,
+          "transfer_listed": [],
+          "squad": [
+            {"name": "Carlo Holse", "pos": "CAM", "ovr": 76, "age": 27, "wage": 32000, "value": 4500000},
+            {"name": "Olivier Ntcham", "pos": "CM", "ovr": 76, "age": 30, "wage": 35000, "value": 3800000},
+            {"name": "Okan Kocuk", "pos": "GK", "ovr": 74, "age": 31, "wage": 25000, "value": 1800000}
+          ]
+        },
+        {
+          "id": "bas",
+          "name": "Basaksehir",
+          "budget": 9500000,
+          "reputation": 78,
+          "transfer_listed": [],
+          "squad": [
+            {"name": "Krzysztof Piatek", "pos": "ST", "ovr": 78, "age": 31, "wage": 55000, "value": 6500000},
+            {"name": "Berkay Ozcan", "pos": "CM", "ovr": 76, "age": 28, "wage": 38000, "value": 3200000},
+            {"name": "Muhammed Sengezer", "pos": "GK", "ovr": 75, "age": 29, "wage": 28000, "value": 2200000}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "epl",
+      "name": "Premier League 2026-27",
+      "country": "England",
+      "clubs": [
+        {
+          "id": "mci",
+          "name": "Manchester City",
+          "budget": 65000000,
+          "reputation": 92,
+          "transfer_listed": [],
+          "squad": [
+            {"name": "Erling Haaland", "pos": "ST", "ovr": 91, "age": 26, "wage": 350000, "value": 190000000},
+            {"name": "Rodri Hernandez", "pos": "CDM", "ovr": 90, "age": 30, "wage": 280000, "value": 130000000},
+            {"name": "Phil Foden", "pos": "CAM", "ovr": 88, "age": 26, "wage": 240000, "value": 150000000},
+            {"name": "Ruben Dias", "pos": "CB", "ovr": 87, "age": 29, "wage": 210000, "value": 85000000}
+          ]
+        },
+        {
+          "id": "ars",
+          "name": "Arsenal",
+          "budget": 55000000,
+          "reputation": 89,
+          "transfer_listed": [],
+          "squad": [
+            {"name": "Bukayo Saka", "pos": "RW", "ovr": 88, "age": 25, "wage": 250000, "value": 150000000},
+            {"name": "Martin Odegaard", "pos": "CAM", "ovr": 88, "age": 27, "wage": 240000, "value": 115000000},
+            {"name": "William Saliba", "pos": "CB", "ovr": 87, "age": 25, "wage": 195000, "value": 95000000}
+          ]
+        },
+        {
+          "id": "liv",
+          "name": "Liverpool",
+          "budget": 52000000,
+          "reputation": 89,
+          "transfer_listed": [],
+          "squad": [
+            {"name": "Mohamed Salah", "pos": "RW", "ovr": 88, "age": 34, "wage": 320000, "value": 55000000},
+            {"name": "Virgil van Dijk", "pos": "CB", "ovr": 87, "age": 35, "wage": 220000, "value": 30000000},
+            {"name": "Alexis Mac Allister", "pos": "CM", "ovr": 86, "age": 27, "wage": 175000, "value": 85000000}
+          ]
+        },
+        {
+          "id": "che",
+          "name": "Chelsea",
+          "budget": 48000000,
+          "reputation": 85,
+          "transfer_listed": [],
+          "squad": [
+            {"name": "Cole Palmer", "pos": "CAM", "ovr": 87, "age": 24, "wage": 185000, "value": 110000000},
+            {"name": "Moises Caicedo", "pos": "CDM", "ovr": 84, "age": 25, "wage": 150000, "value": 80000000},
+            {"name": "Enzo Fernandez", "pos": "CM", "ovr": 84, "age": 25, "wage": 165000, "value": 75000000}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "laliga",
+      "name": "LaLiga 2026-27",
+      "country": "Spain",
+      "clubs": [
+        {
+          "id": "rma",
+          "name": "Real Madrid",
+          "budget": 70000000,
+          "reputation": 93,
+          "transfer_listed": [],
+          "squad": [
+            {"name": "Kylian Mbappe", "pos": "ST", "ovr": 91, "age": 27, "wage": 375000, "value": 185000000},
+            {"name": "Jude Bellingham", "pos": "CAM", "ovr": 90, "age": 23, "wage": 290000, "value": 180000000},
+            {"name": "Vinicius Junior", "pos": "LW", "ovr": 90, "age": 26, "wage": 310000, "value": 180000000}
+          ]
+        },
+        {
+          "id": "bar",
+          "name": "Barcelona",
+          "budget": 42000000,
+          "reputation": 90,
+          "transfer_listed": [],
+          "squad": [
+            {"name": "Lamine Yamal", "pos": "RW", "ovr": 88, "age": 19, "wage": 190000, "value": 165000000},
+            {"name": "Pedri Gonzalez", "pos": "CM", "ovr": 87, "age": 23, "wage": 180000, "value": 95000000},
+            {"name": "Robert Lewandowski", "pos": "ST", "ovr": 86, "age": 38, "wage": 260000, "value": 15000000}
+          ]
+        },
+        {
+          "id": "atm",
+          "name": "Atletico Madrid",
+          "budget": 35000000,
+          "reputation": 86,
+          "transfer_listed": [],
+          "squad": [
+            {"name": "Julian Alvarez", "pos": "ST", "ovr": 86, "age": 26, "wage": 190000, "value": 95000000},
+            {"name": "Antoine Griezmann", "pos": "CAM", "ovr": 85, "age": 35, "wage": 200000, "value": 25000000}
+          ]
+        },
+        {
+          "id": "ath",
+          "name": "Athletic Club",
+          "budget": 20000000,
+          "reputation": 82,
+          "transfer_listed": [],
+          "squad": [
+            {"name": "Nico Williams", "pos": "LW", "ovr": 85, "age": 24, "wage": 130000, "value": 75000000},
+            {"name": "Oihan Sancet", "pos": "CAM", "ovr": 82, "age": 26, "wage": 85000, "value": 45000000}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "seriea",
+      "name": "Serie A 2026-27",
+      "country": "Italy",
+      "clubs": [
+        {
+          "id": "int",
+          "name": "Inter Milan",
+          "budget": 38000000,
+          "reputation": 88,
+          "transfer_listed": [],
+          "squad": [
+            {"name": "Lautaro Martinez", "pos": "ST", "ovr": 88, "age": 29, "wage": 210000, "value": 110000000},
+            {"name": "Nicolo Barella", "pos": "CM", "ovr": 87, "age": 29, "wage": 185000, "value": 85000000},
+            {"name": "Hakan Calhanoglu", "pos": "CDM", "ovr": 86, "age": 32, "wage": 165000, "value": 45000000}
+          ]
+        },
+        {
+          "id": "nap",
+          "name": "Napoli",
+          "budget": 32000000,
+          "reputation": 85,
+          "transfer_listed": [],
+          "squad": [
+            {"name": "Khvicha Kvaratskhelia", "pos": "LW", "ovr": 86, "age": 25, "wage": 145000, "value": 85000000},
+            {"name": "Alessandro Buongiorno", "pos": "CB", "ovr": 83, "age": 27, "wage": 95000, "value": 45000000}
+          ]
+        },
+        {
+          "id": "juv",
+          "name": "Juventus",
+          "budget": 34000000,
+          "reputation": 85,
+          "transfer_listed": [],
+          "squad": [
+            {"name": "Kenan Yildiz", "pos": "CAM", "ovr": 82, "age": 21, "wage": 85000, "value": 55000000},
+            {"name": "Dusan Vlahovic", "pos": "ST", "ovr": 84, "age": 26, "wage": 175000, "value": 65000000}
+          ]
+        },
+        {
+          "id": "mil",
+          "name": "AC Milan",
+          "budget": 33000000,
+          "reputation": 85,
+          "transfer_listed": [],
+          "squad": [
+            {"name": "Rafael Leao", "pos": "LW", "ovr": 86, "age": 27, "wage": 165000, "value": 85000000},
+            {"name": "Christian Pulisic", "pos": "RW", "ovr": 84, "age": 28, "wage": 135000, "value": 50000000}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bundesliga",
+      "name": "Bundesliga 2026-27",
+      "country": "Germany",
+      "clubs": [
+        {
+          "id": "bay",
+          "name": "Bayern Munich",
+          "budget": 60000000,
+          "reputation": 91,
+          "transfer_listed": [],
+          "squad": [
+            {"name": "Harry Kane", "pos": "ST", "ovr": 90, "age": 33, "wage": 340000, "value": 100000000},
+            {"name": "Jamal Musiala", "pos": "CAM", "ovr": 88, "age": 23, "wage": 230000, "value": 140000000},
+            {"name": "Joshua Kimmich", "pos": "CDM", "ovr": 87, "age": 31, "wage": 225000, "value": 55000000}
+          ]
+        },
+        {
+          "id": "lev",
+          "name": "Bayer Leverkusen",
+          "budget": 44000000,
+          "reputation": 87,
+          "transfer_listed": [],
+          "squad": [
+            {"name": "Florian Wirtz", "pos": "CAM", "ovr": 88, "age": 23, "wage": 195000, "value": 140000000},
+            {"name": "Jeremie Frimpong", "pos": "RW", "ovr": 84, "age": 25, "wage": 120000, "value": 55000000}
+          ]
+        },
+        {
+          "id": "bvb",
+          "name": "Borussia Dortmund",
+          "budget": 30000000,
+          "reputation": 84,
+          "transfer_listed": [],
+          "squad": [
+            {"name": "Serhou Guirassy", "pos": "ST", "ovr": 84, "age": 30, "wage": 130000, "value": 42000000},
+            {"name": "Nico Schlotterbeck", "pos": "CB", "ovr": 83, "age": 26, "wage": 105000, "value": 45000000}
+          ]
+        },
+        {
+          "id": "rbl",
+          "name": "RB Leipzig",
+          "budget": 28000000,
+          "reputation": 83,
+          "transfer_listed": [],
+          "squad": [
+            {"name": "Xavi Simons", "pos": "CAM", "ovr": 85, "age": 23, "wage": 135000, "value": 80000000},
+            {"name": "Benjamin Sesko", "pos": "ST", "ovr": 82, "age": 23, "wage": 95000, "value": 60000000}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ligue1",
+      "name": "Ligue 1 2026-27",
+      "country": "France",
+      "clubs": [
+        {
+          "id": "psg",
+          "name": "Paris Saint-Germain",
+          "budget": 62000000,
+          "reputation": 89,
+          "transfer_listed": [],
+          "squad": [
+            {"name": "Ousmane Dembele", "pos": "RW", "ovr": 86, "age": 29, "wage": 230000, "value": 75000000},
+            {"name": "Vitinha", "pos": "CM", "ovr": 85, "age": 26, "wage": 165000, "value": 65000000},
+            {"name": "Achraf Hakimi", "pos": "RB", "ovr": 86, "age": 27, "wage": 200000, "value": 70000000}
+          ]
+        },
+        {
+          "id": "mon",
+          "name": "AS Monaco",
+          "budget": 22000000,
+          "reputation": 82,
+          "transfer_listed": [],
+          "squad": [
+            {"name": "Denis Zakaria", "pos": "CDM", "ovr": 81, "age": 29, "wage": 95000, "value": 30000000},
+            {"name": "Takumi Minamino", "pos": "CAM", "ovr": 79, "age": 31, "wage": 75000, "value": 20000000}
+          ]
+        },
+        {
+          "id": "om",
+          "name": "Olympique Marseille",
+          "budget": 21000000,
+          "reputation": 81,
+          "transfer_listed": [],
+          "squad": [
+            {"name": "Mason Greenwood", "pos": "RW", "ovr": 82, "age": 24, "wage": 110000, "value": 35000000},
+            {"name": "Pierre-Emile Hojbjerg", "pos": "CDM", "ovr": 81, "age": 31, "wage": 100000, "value": 22000000}
+          ]
+        },
+        {
+          "id": "lil",
+          "name": "LOSC Lille",
+          "budget": 16000000,
+          "reputation": 80,
+          "transfer_listed": [],
+          "squad": [
+            {"name": "Edon Zhegrova", "pos": "RW", "ovr": 80, "age": 27, "wage": 70000, "value": 28000000},
+            {"name": "Lucas Chevalier", "pos": "GK", "ovr": 81, "age": 24, "wage": 65000, "value": 30000000}
+          ]
+        }
+      ]
+    }
   ]
 }
